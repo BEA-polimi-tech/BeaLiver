@@ -21,6 +21,8 @@
  */
 
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import Link from 'next/link';
+import styles from '@/app/projects/projects.module.css';
 
 const CONFIG = {
   /** Link of the Notion interest form. Leave empty until the form is published. */
@@ -300,8 +302,8 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
         />
       )}
 
+          <div className="pt-7"><Link href={CONFIG.links.beaProjects} className={styles.back}>← ALL PROJECTS</Link></div>
           <section id="top" className="pt-[clamp(36px,6vw,80px)] pb-[clamp(40px,6vw,72px)] text-center">
-            <a className={`${display} mb-7 inline-block text-[13px] text-(--soft) no-underline`} href={CONFIG.links.beaProjects}>{t.hero.back}</a>
             <h1 className={`${display} bg-clip-text text-[clamp(52px,10vw,104px)] leading-[1.15] text-transparent`} style={gradientTitle}>BEAfrica</h1>
             <p className={`${display} mx-auto mt-[18px] max-w-[760px] text-[clamp(17px,2vw,22px)] leading-[1.35]`}>{t.hero.sub}</p>
             <p className="mx-auto mt-4 max-w-[780px] text-[17px] text-(--muted)">
@@ -309,7 +311,7 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
               <br className="max-lg:hidden" /> {t.hero.lead2}
             </p>
 
-            <div id="interest" className="mx-auto mt-10 flex max-w-[880px] scroll-mt-24 flex-wrap items-center justify-between gap-x-8 gap-y-[18px] rounded-xl border border-(--line2) bg-(--glass) px-7 py-6 text-left max-sm:px-5">
+            <div id="interest" className="mt-10 flex w-full scroll-mt-24 flex-wrap items-center justify-between gap-x-8 gap-y-[18px] rounded-xl border border-(--line2) bg-(--glass) px-7 py-6 text-left max-sm:px-5">
               <div>
                 <h2 className="text-xl font-semibold">{t.invite.title}</h2>
                 <p className="mt-1.5 max-w-[470px] text-(--muted)">{t.invite.body}</p>
@@ -331,10 +333,10 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
             </nav>
           </section>
 
-          <nav aria-label="BEAfrica sections" className="grid grid-cols-3 gap-1 rounded-xl border border-(--line2) bg-(--card) p-1.5">
+          <nav aria-label="BEAfrica sections" className="mx-auto grid w-fit max-w-full grid-cols-3 gap-1 rounded-lg border border-(--line2) bg-(--card) p-1">
             {([{ id: 'story', title: t.nav.story }, { id: 'project', title: t.nav.project }, { id: 'how', title: t.nav.how }] as const).map((tab) => (
               <button key={tab.id} type="button" aria-pressed={view === tab.id} onClick={() => setView(tab.id)}
-                className={`${display} min-h-12 cursor-pointer rounded-lg px-2 py-3 text-xs transition-colors sm:text-sm md:text-base ${view === tab.id ? 'bg-white text-[#010017]' : 'text-(--soft) hover:bg-(--glass) hover:text-white'}`}>
+                className={`${display} min-h-9 cursor-pointer rounded-md px-3 py-1.5 text-[10px] transition-colors sm:px-5 sm:text-xs ${view === tab.id ? 'bg-white text-[#010017]' : 'text-(--soft) hover:bg-(--glass) hover:text-white'}`}>
                 {tab.title}
               </button>
             ))}
@@ -443,9 +445,9 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
       )}
       {view === 'how' && (
         <div>
-          <section className="pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,5vw,56px)] text-center">
-            <h1 className={`${display} bg-clip-text text-[clamp(40px,7vw,80px)] leading-[1.15] text-transparent`} style={gradientTitle}>{t.how.title}</h1>
-            <p className="mx-auto mt-4 max-w-[780px] text-[17px] text-(--muted)">{t.how.lead}</p>
+          <section className="grid items-start gap-x-16 gap-y-4 pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,5vw,56px)] lg:grid-cols-[1.35fr_1fr]">
+            <h2 className={`${display} text-[clamp(28px,3.6vw,44px)] leading-[1.15] lg:order-2 lg:text-right`}>{t.how.title}</h2>
+            <p className="max-w-[720px] text-[17px] text-(--muted) lg:order-1">{t.how.lead}</p>
           </section>
           <section className="pb-[clamp(56px,8vw,110px)]">
             <div className="grid gap-3.5 md:grid-cols-2">
