@@ -303,7 +303,7 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
       )}
 
           <div className="pt-7"><Link href={CONFIG.links.beaProjects} className={styles.back}>← ALL PROJECTS</Link></div>
-          <section id="top" className="pt-[clamp(36px,6vw,80px)] pb-[clamp(40px,6vw,72px)] text-center">
+          <section id="top" className="pt-[clamp(12px,2vw,24px)] pb-[clamp(40px,6vw,72px)] text-center">
             <h1 className={`${display} bg-clip-text text-[clamp(52px,10vw,104px)] leading-[1.15] text-transparent`} style={gradientTitle}>BEAfrica</h1>
             <p className={`${display} mx-auto mt-[18px] max-w-[760px] text-[clamp(17px,2vw,22px)] leading-[1.35]`}>{t.hero.sub}</p>
             <p className="mx-auto mt-4 max-w-[780px] text-[17px] text-(--muted)">
@@ -325,7 +325,7 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
                 { href: '#build', n: '02', k: t.steps.build, s: t.steps.buildSub },
                 { href: '#go', n: '03', k: t.steps.go, s: t.steps.goSub },
               ].map((s) => (
-                <a key={s.href} href={s.href} onClick={(event) => { event.preventDefault(); openStep(s.href.slice(1)); }} className={`${card} flex min-h-[118px] flex-col justify-between gap-7 px-[18px] py-4 text-(--ink) no-underline transition-colors hover:border-(--line2) max-md:min-h-0 max-md:gap-2.5`}>
+                <a key={s.href} href={s.href} onClick={(event) => { event.preventDefault(); openStep(s.href.slice(1)); }} className={`${card} flex min-h-[76px] flex-col justify-center gap-2.5 px-[18px] py-3 text-(--ink) no-underline transition-colors hover:border-(--line2) max-md:min-h-0 max-md:gap-2.5`}>
                   <span className={label}>{s.n} / {s.k}</span>
                   <b className="text-base font-medium">{s.s}</b>
                 </a>
@@ -445,9 +445,9 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
       )}
       {view === 'how' && (
         <div>
-          <section className="grid items-start gap-x-16 gap-y-4 pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,5vw,56px)] lg:grid-cols-[1.35fr_1fr]">
-            <h2 className={`${display} text-[clamp(28px,3.6vw,44px)] leading-[1.15] lg:order-2 lg:text-right`}>{t.how.title}</h2>
-            <p className="max-w-[720px] text-[17px] text-(--muted) lg:order-1">{t.how.lead}</p>
+          <section className="grid items-start gap-x-16 gap-y-4 pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,5vw,56px)] lg:grid-cols-[1fr_1.35fr]">
+            <h2 className={`${display} text-[clamp(28px,3.6vw,44px)] leading-[1.15] text-left`}>{t.how.title}</h2>
+            <p className="max-w-[720px] text-[17px] text-(--muted)">{t.how.lead}</p>
           </section>
           <section className="pb-[clamp(56px,8vw,110px)]">
             <div className="grid gap-3.5 md:grid-cols-2">
