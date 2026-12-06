@@ -19,7 +19,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
     "beafrica": "BEAfrica connects biomedical engineering with international cooperation, creating opportunities for Politecnico students to address real clinical needs through training, hackathons and hands-on projects. In collaboration with Medici con l’Africa CUAMM, the initiative aims to create a structured pathway towards theses and internships in Africa.",
     "leg-aid-exoskeleton": "Students combine mechanics, electronics and control to build a hip-assist exoskeleton based on the open-source OpenExo platform.",
     "bea-band": "A student team is developing a wearable that brings together physiological and motion sensors, with a focus on compact design and local data processing.",
-    "3d-printing-course": "From digital designs to physical prototypes, our beginner and advanced courses introduce students to the possibilities of 3D printing through practical learning and collaborative projects. Participants explore the workflow from 3D modelling to fabrication, building a foundation in FDM printing before progressing to more complex designs, materials and applications.",
+    "3d-printing-course": "Our beginner and advanced courses cover the 3D printing workflow, from CAD modelling to FDM fabrication, with hands-on experience in materials, slicing and prototyping.",
     "fes-bike": "-",
     "meeva": "-",
     "python-course": "An introductory Python course for students. Further details about the current edition are to be confirmed.",
@@ -64,7 +64,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   const courseDetails = (
     <>
       <div><div className="text-gray-400 text-xs mb-2">Competences:</div>
-        <div className="text-gray-300 text-sm font-light"><p>Required: No previous 3D printing experience for the beginner course; basic CAD and 3D printing knowledge for the advanced course.</p><p>Acquired: Design for additive manufacturing, material selection, slicing and print preparation, printer operation, troubleshooting, prototyping and teamwork.</p></div>
+        <div className="text-gray-300 text-sm font-light"><p>Required: No previous 3D printing experience for the beginner course; basic CAD and 3D printing knowledge for the advanced course.</p><p>Acquired: Design for additive manufacturing, material selection, slicing and print preparation, printer operation, troubleshooting and prototyping.</p></div>
       </div>
       <div><div className="text-gray-400 text-xs mb-5">Technology:</div>
         <div className="grid grid-cols-4 w-full max-w-[384px] gap-y-5 text-white text-xs">
