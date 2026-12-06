@@ -16,6 +16,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   const paragraph = (value: string) => [{ type: "paragraph" as const, text: value || "-", spans: [] }];
   const descriptions: Record<string, string> = {
+    "beafrica": "BEAfrica brings international cooperation closer through training, clinical-needs projects, and future thesis and internship opportunities in Africa.",
     "leg-aid-exoskeleton": "Students combine mechanics, electronics and control to build a hip-assist exoskeleton based on the open-source OpenExo platform.",
     "bea-band": "A student team is developing a wearable that brings together physiological and motion sensors, with a focus on compact design and local data processing.",
     "3d-printing-course": "From digital designs to physical prototypes, our beginner and advanced courses introduce students to the possibilities of 3D printing through practical learning and collaborative projects. Participants explore the workflow from 3D modelling to fabrication, building a foundation in FDM printing before progressing to more complex designs, materials and applications.",
@@ -38,7 +39,9 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
     "leg-aid-exoskeleton": "https://images.unsplash.com/photo-1765256931845-56da0f7db9cb?auto=format&fit=crop&w=1200&q=80",
     "bea-band": "https://images.unsplash.com/photo-1765256931845-56da0f7db9cb?auto=format&fit=crop&w=1200&q=80",
   };
-  const illustrativeImage = (slug: string, name: string) => (
+  const illustrativeImage = (slug: string, name: string) => slug === "beafrica" ? (
+    <div className="flex h-full w-full items-center justify-center bg-[#010017] text-white neutralFace text-3xl">BEAfrica</div>
+  ) : (
     <div className="relative w-full h-full">
       {/* Temporary third-party illustration. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -263,7 +266,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                       {asText(currentCard.description).trim() ? <PrismicRichText field={currentCard.description} /> : "-"}
                     </div>
 
-                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : (
+                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "beafrica" ? null : (
                       <>
                     <div>
                       <div className="text-gray-400 text-xs mb-2">
