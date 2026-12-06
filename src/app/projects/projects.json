@@ -366,5 +366,17 @@
         "body": "Potential collaboration includes expertise, mentorship and connections. Confirmed support needs: -"
       }
     ]
+  },
+  {
+    "slug": "beafrica",
+    "name": "BEAfrica",
+    "type": "Project",
+    "contact": "-",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Bringing international cooperation closer, starting here in Milan, through training, projects on real clinical needs, and future theses and internships in Africa."
+      }
+    ]
   }
 ]
