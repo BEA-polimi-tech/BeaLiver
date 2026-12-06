@@ -42,7 +42,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   const [bciImageUnavailable, setBciImageUnavailable] = useState(false);
   const illustrativeImage = (slug: string, name: string) => slug === "bci-course" && !bciImageUnavailable ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/Images/bci-course.webp" alt="BCI Course EEG headset demonstration" className="w-full h-full object-cover" onError={() => setBciImageUnavailable(true)} />
+    <img src="/Images/bci-course.png" alt="BCI Course EEG headset demonstration" className="w-full h-full object-cover" onError={() => setBciImageUnavailable(true)} />
   ) : slug === "beafrica" ? (
     <div className="flex h-full w-full items-center justify-center bg-[#010017] text-white neutralFace text-3xl">BEAfrica</div>
   ) : (
