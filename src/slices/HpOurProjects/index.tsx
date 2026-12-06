@@ -16,7 +16,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   const paragraph = (value: string) => [{ type: "paragraph" as const, text: value || "-", spans: [] }];
   const descriptions: Record<string, string> = {
-    "beafrica": "BEAfrica brings international cooperation closer through training, clinical-needs projects, and future thesis and internship opportunities in Africa.",
+    "beafrica": "BEAfrica connects biomedical engineering with international cooperation, creating opportunities for Politecnico students to address real clinical needs through training, hackathons and hands-on projects. In collaboration with Medici con l’Africa CUAMM, the initiative aims to create a structured pathway towards theses and internships in Africa.",
     "leg-aid-exoskeleton": "Students combine mechanics, electronics and control to build a hip-assist exoskeleton based on the open-source OpenExo platform.",
     "bea-band": "A student team is developing a wearable that brings together physiological and motion sensors, with a focus on compact design and local data processing.",
     "3d-printing-course": "From digital designs to physical prototypes, our beginner and advanced courses introduce students to the possibilities of 3D printing through practical learning and collaborative projects. Participants explore the workflow from 3D modelling to fabrication, building a foundation in FDM printing before progressing to more complex designs, materials and applications.",
