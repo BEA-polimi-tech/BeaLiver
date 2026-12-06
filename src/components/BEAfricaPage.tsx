@@ -39,7 +39,7 @@ const CONFIG = {
 };
 
 type Lang = 'en' | 'it';
-type View = 'home' | 'how';
+type View = 'story' | 'project' | 'how';
 
 const EN = {
   nav: { story: 'Our story', project: 'The project', how: 'How we work', interested: "I'm interested" },
@@ -274,36 +274,18 @@ function Status({ children }: { children: ReactNode }) {
 }
 
 export default function BEAfricaPage({ withBackground = false }: { withBackground?: boolean }) {
-  const [lang, setLang] = useState<Lang>('en');
-  const [view, setView] = useState<View>('home');
+  const lang: Lang = 'en';
+  const [view, setView] = useState<View>('story');
   const [hackOver, setHackOver] = useState(false);
   const t = COPY[lang];
 
   useEffect(() => {
-    try {
-      const l = localStorage.getItem('beafrica-lang');
-      if (l === 'en' || l === 'it') setLang(l);
-    } catch {}
     setHackOver(new Date() > new Date(`${CONFIG.hackathon.date}T23:59:59`));
   }, []);
 
-  useEffect(() => {
-    const sync = () => setView(window.location.hash === '#how-we-work' ? 'how' : 'home');
-    sync();
-    window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
-  }, []);
-
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (view === 'how') window.scrollTo({ top: 0 });
-    else if (id) document.getElementById(id)?.scrollIntoView();
-  }, [view]);
-
-  const toggleLang = () => {
-    const next: Lang = lang === 'en' ? 'it' : 'en';
-    setLang(next);
-    try { localStorage.setItem('beafrica-lang', next); } catch {}
+  const openStep = (id: string) => {
+    setView('project');
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
   };
 
   const gradientTitle: CSSProperties = { backgroundImage: 'linear-gradient(101.92deg, var(--ink) 8%, var(--grad-end) 100%)' };
@@ -318,39 +300,8 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
         />
       )}
 
-      {!hackOver && (
-        <div className="border-b border-(--line) bg-(--glass) px-4 py-[9px] text-center text-xs uppercase tracking-[0.1em] text-(--muted)">
-          {t.bar.text} ·{' '}
-          <a className="text-(--ink) no-underline" href={CONFIG.hackathon.register} target="_blank" rel="noopener noreferrer">
-            {t.bar.cta}
-          </a>
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 py-4">
-        <nav aria-label="BEAfrica" className="flex flex-wrap gap-x-[26px] gap-y-1 max-sm:hidden">
-          <a className={`${display} py-2.5 text-sm text-(--soft) no-underline hover:text-(--ink)`} href="#story">{t.nav.story}</a>
-          <a className={`${display} py-2.5 text-sm text-(--soft) no-underline hover:text-(--ink)`} href="#path">{t.nav.project}</a>
-          <a className={`${display} py-2.5 text-sm text-(--soft) no-underline hover:text-(--ink)`} href="#how-we-work">{t.nav.how}</a>
-        </nav>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleLang}
-            aria-label={t.toggle.langLabel}
-            className="inline-flex min-h-10 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-(--line2) bg-transparent px-3 text-xs uppercase tracking-[1.2px] text-(--ink) hover:bg-(--glass)"
-          >
-            {t.toggle.lang}
-          </button>
-          <a className={`${btn} min-h-10 text-xs uppercase tracking-[1.2px] max-sm:hidden`} href="#interest">{t.nav.interested}</a>
-        </div>
-      </div>
-
-      {view === 'home' ? (
-        <div>
           <section id="top" className="pt-[clamp(36px,6vw,80px)] pb-[clamp(40px,6vw,72px)] text-center">
             <a className={`${display} mb-7 inline-block text-[13px] text-(--soft) no-underline`} href={CONFIG.links.beaProjects}>{t.hero.back}</a>
-            <p className={`${display} mb-2.5 text-[13px] tracking-[0.12em] text-(--muted)`}>{t.hero.kicker}</p>
             <h1 className={`${display} bg-clip-text text-[clamp(52px,10vw,104px)] leading-[1.15] text-transparent`} style={gradientTitle}>BEAfrica</h1>
             <p className={`${display} mx-auto mt-[18px] max-w-[760px] text-[clamp(17px,2vw,22px)] leading-[1.35]`}>{t.hero.sub}</p>
             <p className="mx-auto mt-4 max-w-[780px] text-[17px] text-(--muted)">
@@ -372,7 +323,7 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
                 { href: '#build', n: '02', k: t.steps.build, s: t.steps.buildSub },
                 { href: '#go', n: '03', k: t.steps.go, s: t.steps.goSub },
               ].map((s) => (
-                <a key={s.href} href={s.href} className={`${card} flex min-h-[118px] flex-col justify-between gap-7 px-[18px] py-4 text-(--ink) no-underline transition-colors hover:border-(--line2) max-md:min-h-0 max-md:gap-2.5`}>
+                <a key={s.href} href={s.href} onClick={(event) => { event.preventDefault(); openStep(s.href.slice(1)); }} className={`${card} flex min-h-[118px] flex-col justify-between gap-7 px-[18px] py-4 text-(--ink) no-underline transition-colors hover:border-(--line2) max-md:min-h-0 max-md:gap-2.5`}>
                   <span className={label}>{s.n} / {s.k}</span>
                   <b className="text-base font-medium">{s.s}</b>
                 </a>
@@ -380,7 +331,17 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
             </nav>
           </section>
 
-          <section id="story" className="grid scroll-mt-24 items-start gap-x-16 gap-y-7 py-[clamp(56px,8vw,110px)] lg:grid-cols-[1fr_1.35fr]">
+          <nav aria-label="BEAfrica sections" className="grid grid-cols-3 gap-1 rounded-xl border border-(--line2) bg-(--card) p-1.5">
+            {([{ id: 'story', title: t.nav.story }, { id: 'project', title: t.nav.project }, { id: 'how', title: t.nav.how }] as const).map((tab) => (
+              <button key={tab.id} type="button" aria-pressed={view === tab.id} onClick={() => setView(tab.id)}
+                className={`${display} min-h-12 cursor-pointer rounded-lg px-2 py-3 text-xs transition-colors sm:text-sm md:text-base ${view === tab.id ? 'bg-white text-[#010017]' : 'text-(--soft) hover:bg-(--glass) hover:text-white'}`}>
+                {tab.title}
+              </button>
+            ))}
+          </nav>
+
+          {view === 'story' && (
+          <section id="story" className="grid scroll-mt-24 items-start gap-x-16 gap-y-7 py-[clamp(32px,5vw,64px)] lg:grid-cols-[1fr_1.35fr]">
             <div className="lg:sticky lg:top-28">
               <h2 className={`${display} text-[clamp(28px,3.6vw,44px)] leading-[1.15]`}>{t.story.title}</h2>
             </div>
@@ -401,7 +362,10 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
             </div>
           </section>
 
-          <section id="path" className="scroll-mt-24 pb-[clamp(56px,8vw,110px)]">
+          )}
+          {view === 'project' && (
+          <div>
+          <section id="path" className="scroll-mt-24 pt-[clamp(32px,5vw,64px)] pb-[clamp(40px,6vw,72px)]">
             <h2 className={`${display} text-[clamp(28px,3.6vw,44px)] leading-[1.15]`}>{t.path.title}</h2>
             <p className="mt-4 max-w-[720px] text-[17px] text-(--muted)">{t.path.intro}</p>
 
@@ -472,14 +436,14 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
                 <h2 className="text-lg font-semibold">{t.banners.howTitle}</h2>
                 <p className="text-[15px] text-(--muted)">{t.banners.howBody}</p>
               </div>
-              <a className={btn} href="#how-we-work">{t.banners.howCta}</a>
+              <button type="button" className={`${btn} cursor-pointer`} onClick={() => setView('how')}>{t.banners.howCta}</button>
             </div>
           </section>
         </div>
-      ) : (
+      )}
+      {view === 'how' && (
         <div>
-          <section className="pt-[clamp(36px,6vw,80px)] pb-[clamp(40px,6vw,72px)] text-center">
-            <a className={`${display} mb-7 inline-block text-[13px] text-(--soft) no-underline`} href="#top">{t.how.back}</a>
+          <section className="pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,5vw,56px)] text-center">
             <h1 className={`${display} bg-clip-text text-[clamp(40px,7vw,80px)] leading-[1.15] text-transparent`} style={gradientTitle}>{t.how.title}</h1>
             <p className="mx-auto mt-4 max-w-[780px] text-[17px] text-(--muted)">{t.how.lead}</p>
           </section>
