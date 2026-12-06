@@ -21,7 +21,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
     "bea-band": "A student team is developing a wearable that brings together physiological and motion sensors, with a focus on compact design and local data processing.",
     "3d-printing-course": "Our beginner and advanced courses cover the 3D printing workflow, from CAD modelling to FDM fabrication, with hands-on experience in materials, slicing and prototyping.",
     "fes-bike": "-",
-    "meeva": "-",
+    "meeva": "Students design and integrate a wearable system of biomedical sensors to monitor astronauts’ health during extra-vehicular activities in the Asclepios analog lunar mission, in collaboration with PoliSpace.",
     "python-course": "An introductory Python course for students. Further details about the current edition are to be confirmed.",
     "bci-course": "A proposed practical introduction to brain–computer interfaces, exploring motor imagery and the acquisition and processing of brain-signal data.",
     "invox": "A BEA and PMDS project exploring a wearable interface that uses signals associated with the intention to speak to support communication.",
@@ -72,6 +72,32 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
           <div className="flex flex-col items-center gap-1 text-center">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="https://cdn.simpleicons.org/autodesk/ffffff" className="h-10 w-10 object-contain" alt="Autodesk Fusion 360" /><span>Fusion 360</span></div>
           <div className="flex flex-col items-center gap-1 text-center"><svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" role="img" aria-label="PrusaSlicer"><path d="M4 7 12 3l8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4" /></svg><span>PrusaSlicer</span></div>
           <div className="flex flex-col items-center gap-1 text-center"><svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" role="img" aria-label="Revo Scan 6"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M8 10l4-2 4 2v4l-4 2-4-2v-4Zm0 0 4 2 4-2m-4 2v4" /></svg><span>Revo Scan 6</span></div>
+        </div>
+      </div>
+    </>
+  );
+  const meevaDetails = (
+    <>
+      <div>
+        <div className="text-gray-400 text-xs mb-2">Competences:</div>
+        <div className="text-gray-300 text-sm font-light">
+          <p>Required: basic knowledge of electronics and Arduino, coding in C/C++ or Python, interest in biomedical signals.</p>
+          <p>Acquired: biomedical sensors and signal processing, embedded electronics, wearable design, teamwork on a real space mission.</p>
+        </div>
+      </div>
+      <div>
+        <div className="text-gray-400 text-xs mb-5">Technology:</div>
+        <div className="grid grid-cols-4 w-full max-w-[384px] gap-y-5 text-white text-xs">
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/arduino/ffffff" className="h-10 w-10 object-contain" alt="Arduino" />
+            <span>Arduino</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/cplusplus/ffffff" className="h-10 w-10 object-contain" alt="C/C++" />
+            <span>C/C++</span>
+          </div>
         </div>
       </div>
     </>
@@ -207,6 +233,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                     </div>
                     {projects[currentIndex].slug === "3d-printing-course" && courseDetails}
                     {projects[currentIndex].slug === "bea-polimi-innovators" && pieDetails}
+                    {projects[currentIndex].slug === "meeva" && meevaDetails}
                   </div>
                 </div>
               </div>
@@ -235,6 +262,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                         </div>
                         {projects[(currentIndex + offset) % projects.length].slug === "3d-printing-course" && courseDetails}
                         {projects[(currentIndex + offset) % projects.length].slug === "bea-polimi-innovators" && pieDetails}
+                        {projects[(currentIndex + offset) % projects.length].slug === "meeva" && meevaDetails}
                       </div>
                     </article>
                   );
@@ -266,7 +294,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                       {asText(currentCard.description).trim() ? <PrismicRichText field={currentCard.description} /> : "-"}
                     </div>
 
-                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "beafrica" ? null : (
+                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "meeva" ? meevaDetails : projects[currentIndex].slug === "beafrica" ? null : (
                       <>
                     <div>
                       <div className="text-gray-400 text-xs mb-2">
