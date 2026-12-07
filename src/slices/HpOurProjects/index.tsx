@@ -43,6 +43,9 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   const illustrativeImage = (slug: string, name: string) => slug === "bci-course" && !bciImageUnavailable ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src="/Images/bci-course.png" alt="BCI Course EEG headset demonstration" className="w-full h-full object-cover" onError={() => setBciImageUnavailable(true)} />
+  ) : slug === "invox" ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/Images/INVOX.jpeg" alt="InVox project" className="w-full h-full object-cover" />
   ) : slug === "beafrica" ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src="/Images/beafrica.jpeg" alt="BEAfrica" className="w-full h-full object-cover" />
@@ -258,7 +261,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
               <div className="block md:hidden">
                 <div className="flex flex-col gap-4">
                   <div className="w-full relative aspect-4/3 rounded-lg overflow-hidden shadow-2xl">
-                    {currentCard.image?.url && projects[currentIndex].slug !== "beafrica" && (projects[currentIndex].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={currentCard.image}
+                    {currentCard.image?.url && projects[currentIndex].slug !== "beafrica" && projects[currentIndex].slug !== "invox" && (projects[currentIndex].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={currentCard.image}
                       className="object-cover w-full h-full"
                       imgixParams={{ fit: "crop" }}
                       priority /> : illustrativeImage(projects[currentIndex].slug, projects[currentIndex].name)}
@@ -290,7 +293,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                   return (
                     <article key={offset} className="flex flex-col">
                       <div className="w-full aspect-video rounded-lg overflow-hidden bg-gray-800 shadow-xl">
-                        {card.image?.url && projects[(currentIndex + offset) % projects.length].slug !== "beafrica" && (projects[(currentIndex + offset) % projects.length].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={card.image}
+                        {card.image?.url && projects[(currentIndex + offset) % projects.length].slug !== "beafrica" && projects[(currentIndex + offset) % projects.length].slug !== "invox" && (projects[(currentIndex + offset) % projects.length].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={card.image}
                           className="object-cover w-full h-full"
                           imgixParams={{ fit: "crop" }}
                           priority={offset === 0} /> : illustrativeImage(projects[(currentIndex + offset) % projects.length].slug, projects[(currentIndex + offset) % projects.length].name)}
@@ -320,7 +323,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                 <div className="flex flex-row gap-16 items-start">
                   {/* Sinistra: Immagine */}
                   <div className="w-1/2 relative aspect-square rounded-lg overflow-hidden shadow-2xl">
-                    {currentCard.image?.url && projects[currentIndex].slug !== "beafrica" && (projects[currentIndex].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={currentCard.image}
+                    {currentCard.image?.url && projects[currentIndex].slug !== "beafrica" && projects[currentIndex].slug !== "invox" && (projects[currentIndex].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={currentCard.image}
                       className="object-cover w-full h-full"
                       imgixParams={{ fit: "crop" }}
                       priority /> : illustrativeImage(projects[currentIndex].slug, projects[currentIndex].name)}
