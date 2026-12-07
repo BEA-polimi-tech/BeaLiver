@@ -24,7 +24,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
     "meeva": "Students design and integrate a wearable system of biomedical sensors to monitor astronauts’ health during extra-vehicular activities in the Asclepios analog lunar mission, in collaboration with PoliSpace.",
     "python-course": "An introductory Python course for students. Further details about the current edition are to be confirmed.",
     "bci-course": "A proposed practical introduction to brain–computer interfaces, exploring motor imagery and the acquisition and processing of brain-signal data.",
-    "invox": "A BEA and PMDS project exploring a wearable interface that uses signals associated with the intention to speak to support communication.",
+    "invox": "Students combine biosignal processing, embedded electronics, and machine learning to build a wearable silent speech interface that decodes unvoiced speech from facial muscle activity and movement data.",
     "bea-polimi-innovators": "Students bridge biomedical engineering, clinical needs, and entrepreneurship through MedTech meetups, hospital collaborations, and innovation challenges, supported by the Polimi Innovators ecosystem.",
   };
   // Temporary Unsplash photos illustrate subjects, not BEA prototypes.
@@ -102,6 +102,45 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/cplusplus/ffffff" className="h-10 w-10 object-contain" alt="C/C++" />
             <span>C/C++</span>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+  const invoxDetails = (
+    <>
+      <div>
+        <div className="text-gray-400 text-xs mb-2">Competences:</div>
+        <div className="text-gray-300 text-sm font-light">
+          <p>Required: basic knowledge of electronics, coding in C/C++ or Python, and fundamentals of signal processing or CAD.</p>
+          <p>Acquired: biosignal acquisition (sEMG, IMU), embedded firmware (STM32), real-time data streaming, machine learning, and 3D prototyping.</p>
+        </div>
+      </div>
+      <div>
+        <div className="text-gray-400 text-xs mb-5">Technology:</div>
+        <div className="grid grid-cols-4 w-full max-w-[384px] gap-y-5 text-white text-xs">
+          <div className="flex flex-col items-center gap-1 text-center">
+            <svg className="h-10 w-10" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.7" role="img" aria-label="STM32 microcontroller">
+              <rect x="7" y="7" width="26" height="26" rx="3" />
+              <path d="M12 2v5m8-5v5m8-5v5M12 33v5m8-5v5m8-5v5M2 12h5m-5 8h5m-5 8h5m26-16h5m-5 8h5m-5 8h5" />
+              <text x="20" y="23" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold">STM</text>
+            </svg>
+            <span>STM32</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/python/ffffff" className="h-10 w-10 object-contain" alt="Python" />
+            <span>Python</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/cplusplus/ffffff" className="h-10 w-10 object-contain" alt="C/C++" />
+            <span>C/C++</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/autodesk/ffffff" className="h-10 w-10 object-contain" alt="Autodesk Fusion 360" />
+            <span>Fusion 360</span>
           </div>
         </div>
       </div>
@@ -239,6 +278,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                     {projects[currentIndex].slug === "3d-printing-course" && courseDetails}
                     {projects[currentIndex].slug === "bea-polimi-innovators" && pieDetails}
                     {projects[currentIndex].slug === "meeva" && meevaDetails}
+                    {projects[currentIndex].slug === "invox" && invoxDetails}
                   </div>
                 </div>
               </div>
@@ -268,6 +308,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                         {projects[(currentIndex + offset) % projects.length].slug === "3d-printing-course" && courseDetails}
                         {projects[(currentIndex + offset) % projects.length].slug === "bea-polimi-innovators" && pieDetails}
                         {projects[(currentIndex + offset) % projects.length].slug === "meeva" && meevaDetails}
+                        {projects[(currentIndex + offset) % projects.length].slug === "invox" && invoxDetails}
                       </div>
                     </article>
                   );
@@ -299,7 +340,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                       {asText(currentCard.description).trim() ? <PrismicRichText field={currentCard.description} /> : "-"}
                     </div>
 
-                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "meeva" ? meevaDetails : projects[currentIndex].slug === "beafrica" ? null : (
+                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "meeva" ? meevaDetails : projects[currentIndex].slug === "invox" ? invoxDetails : projects[currentIndex].slug === "beafrica" ? null : (
                       <>
                     <div>
                       <div className="text-gray-400 text-xs mb-2">
