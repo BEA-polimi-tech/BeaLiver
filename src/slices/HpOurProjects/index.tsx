@@ -6,6 +6,7 @@ import projects from "@/app/projects/projects.json";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 import Image from "next/image";
+import Link from "next/link";
 
 export type HpOurProjectsProps = SliceComponentProps<Content.HpOurProjectsSlice>;
 
@@ -247,6 +248,12 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
       </div>
     </>
   );
+  const projectCardClass = "group relative block rounded-2xl border border-white/15 bg-white/[0.065] p-4 pr-12 backdrop-blur-md transition-colors duration-200 hover:border-white/40 hover:bg-white/[0.10] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:p-5 md:pr-14 lg:p-6 lg:pr-16";
+  const projectArrow = (
+    <span className="pointer-events-none absolute right-4 top-4 flex h-7 w-7 items-center justify-center text-white/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white md:right-5 md:top-5 lg:right-6 lg:top-6" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M5 19 19 5M5 5h14v14" /></svg>
+    </span>
+  );
   const hasCards = carouselCards.length > 0;
   const currentCard = hasCards ? carouselCards[currentIndex] : null;
 
@@ -330,7 +337,9 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
             <div key={currentIndex} className="animate-slide-up-fade">
               {/* MOBILE: 1 card compatta (visibile solo sotto md) */}
               <div className="block md:hidden">
-                <div className="flex flex-col gap-4">
+                <Link href={`/projects/${projects[currentIndex].slug}`} className={projectCardClass} aria-label={`View ${asText(currentCard.title)} project`}>
+                  {projectArrow}
+                  <div className="flex flex-col gap-4">
                   <div className="w-full relative aspect-4/3 rounded-lg overflow-hidden shadow-2xl">
                     {currentCard.image?.url && projects[currentIndex].slug !== "beafrica" && projects[currentIndex].slug !== "invox" && (projects[currentIndex].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={currentCard.image}
                       className="object-cover w-full h-full"
@@ -356,7 +365,8 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                     {projects[currentIndex].slug === "python-course" && pythonDetails}
                     {projects[currentIndex].slug === "bci-course" && bciDetails}
                   </div>
-                </div>
+                  </div>
+                </Link>
               </div>
 
               {/* TABLET: 2 card compatte affiancate (visibile solo md → lg) */}
@@ -364,7 +374,8 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                 {[0, 1].map((offset) => {
                   const card = carouselCards[(currentIndex + offset) % carouselCards.length];
                   return (
-                    <article key={offset} className="flex flex-col">
+                    <Link key={offset} href={`/projects/${projects[(currentIndex + offset) % projects.length].slug}`} className={projectCardClass} aria-label={`View ${asText(card.title)} project`}>
+                      {projectArrow}
                       <div className="w-full aspect-video rounded-lg overflow-hidden bg-gray-800 shadow-xl">
                         {card.image?.url && projects[(currentIndex + offset) % projects.length].slug !== "beafrica" && projects[(currentIndex + offset) % projects.length].slug !== "invox" && (projects[(currentIndex + offset) % projects.length].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={card.image}
                           className="object-cover w-full h-full"
@@ -388,16 +399,18 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                         {projects[(currentIndex + offset) % projects.length].slug === "python-course" && pythonDetails}
                         {projects[(currentIndex + offset) % projects.length].slug === "bci-course" && bciDetails}
                       </div>
-                    </article>
+                    </Link>
                   );
                 })}
               </div>
 
               {/* DESKTOP: layout dettagliato immagine + testo affiancati (da lg in su) */}
               <div className="hidden lg:block">
-                <div className="flex flex-row gap-16 items-start">
+                <Link href={`/projects/${projects[currentIndex].slug}`} className={projectCardClass} aria-label={`View ${asText(currentCard.title)} project`}>
+                  {projectArrow}
+                  <div className="grid grid-cols-2 gap-10 items-start">
                   {/* Sinistra: Immagine */}
-                  <div className="w-1/2 relative aspect-square rounded-lg overflow-hidden shadow-2xl">
+                  <div className="w-full min-w-0 relative aspect-square rounded-lg overflow-hidden shadow-2xl">
                     {currentCard.image?.url && projects[currentIndex].slug !== "beafrica" && projects[currentIndex].slug !== "invox" && (projects[currentIndex].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={currentCard.image}
                       className="object-cover w-full h-full"
                       imgixParams={{ fit: "crop" }}
@@ -405,7 +418,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                   </div>
 
                   {/* Destra: Contenuto Testuale */}
-                  <div className="w-1/2 flex flex-col justify-center text-left space-y-8 py-4">
+                  <div className="w-full min-w-0 flex flex-col justify-center text-left space-y-8">
                     <div>
                       <div className="text-gray-400 text-xs mb-2">
                         {asText(currentCard.category).trim() ? <PrismicRichText field={currentCard.category} /> : "-"}
@@ -441,7 +454,8 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                       </>
                     )}
                   </div>
-                </div>
+                  </div>
+                </Link>
               </div>
             </div>
 
