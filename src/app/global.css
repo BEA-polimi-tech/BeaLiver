@@ -67,3 +67,26 @@ html, body, body :where(*) { font-family: "Segoe UI", sans-serif !important; }
 body, body * { font-weight: 400 !important; }
 #homepage-hero-title, #homepage-hero-title * { font-size: clamp(30px, 6vw, 64px) !important; line-height: 1.1 !important; }
 @media (min-width: 1024px) { #homepage-hero-title, #homepage-hero-title * { font-size: 64px !important; } }
+.hero-main-title {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 64px;
+  font-weight: 400 !important;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+  color: white;
+}
+
+@media (max-width: 1024px) {
+  .hero-main-title {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-main-title {
+    font-size: 42px;
+    line-height: 1;
+  }
+}
