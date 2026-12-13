@@ -7,8 +7,6 @@ export type FiltersProps = SliceComponentProps<Content.FiltersSlice>;
 
 const Filters: FC<FiltersProps> = ({ slice }) => {
   const {
-    above_title_past_events,
-    title_past_events,
     items,
   } = slice.primary;
 
@@ -35,7 +33,7 @@ const Filters: FC<FiltersProps> = ({ slice }) => {
               />
             </div>
 
-            <div className="text-xl mb-2 text-white pt-4">
+            <div className="event-title text-xl font-normal mb-2 text-white pt-4 [&_*]:!font-normal">
               <PrismicRichText field={item.item_title} />
             </div>
 
@@ -50,10 +48,7 @@ const Filters: FC<FiltersProps> = ({ slice }) => {
         ))}
       </div>
 
-      <div className="text-center mb-6 md:mb-8 text-white pt-12 md:pt-20">
-        <PrismicRichText field={above_title_past_events} />
-        <PrismicRichText field={title_past_events} />
-      </div>
+      <h2 className="section-title text-center mb-8 text-white pt-12 md:pt-20">Past events</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {pastEvents.map((item, index) => (
@@ -65,7 +60,7 @@ const Filters: FC<FiltersProps> = ({ slice }) => {
               />
             </div>
 
-            <div className="text-xl mb-2 text-white pt-4">
+            <div className="event-title text-xl font-normal mb-2 text-white pt-4 [&_*]:!font-normal">
               <PrismicRichText field={item.item_title} />
             </div>
 

@@ -15,3 +15,17 @@
   .identity { position: sticky; top: 120px; align-self: start; }
   .details { height: calc(100dvh - 230px); min-height: 0; }
 }
+
+/* Compact overview: keep all ten links above the fold on desktop. */
+.cover { min-height: 0; justify-content: flex-start; padding: 20px 0 16px; }
+.hero { margin: 0; }
+.hero h1 { font-size: clamp(30px, 6.25vw, 64px); font-weight: 500; line-height: 1.1; }
+.hero p { margin: 12px auto 0; }
+.grid { padding-top: 24px; grid-auto-rows: 1fr; }
+.card { min-height: clamp(86px, 15dvh, 156px); padding: clamp(12px, 1.7vw, 22px); }
+@media (min-width: 701px) and (max-height: 740px) {
+  .cover { padding-top: 12px; padding-bottom: 8px; }
+  .grid { padding-top: 16px; gap: 10px; }
+  .card { min-height: clamp(72px, 13dvh, 108px); padding: 12px; }
+}
+@media (max-width: 700px) { .cover { padding: 20px 0; } .hero { margin: 0; } .card { min-height: 100px; } }

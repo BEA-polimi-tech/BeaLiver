@@ -7,8 +7,6 @@ export type EventsIntroductionProps =
 
 const EventsIntroduction: FC<EventsIntroductionProps> = ({ slice }) => {
   const {
-    above_title,
-    title,
     events_description,
   } = slice.primary;
 
@@ -18,14 +16,7 @@ const EventsIntroduction: FC<EventsIntroductionProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
       className="text-white"
     >
-      {above_title && (
-        <div className="text-center text-gray-400 pt-8 text-sm md:pt-10 lg:pt-12 mb-3 md:mb-4">
-          <PrismicRichText field={above_title} />
-        </div>
-      )}
-      <div className="text-center section-title mb-8">
-        <PrismicRichText field={title} />
-      </div>
+      <h1 className="home-hero-title text-center pt-6 mb-8">Activities beyond research</h1>
       <div className="text-sm md:text-base mb-10 md:mb-12 lg:mb-16">
         <PrismicRichText field={events_description} />
       </div>

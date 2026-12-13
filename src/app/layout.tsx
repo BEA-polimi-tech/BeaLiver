@@ -31,7 +31,7 @@ export default async function RootLayout({
         <Header settings={settings} />
         <div className="relative z-10 w-full mx-auto px-5 md:max-w-3xl md:px-6 lg:max-w-5xl lg:px-10 xl:max-w-[1200px] xl:px-12">
           <main>{children}</main>
-          <footer className="mt-16 border-t border-white/10 py-8 text-center text-sm text-gray-400">
+          <footer className="site-footer mt-16 border-t border-white/10 py-8 text-center text-sm text-gray-400">
             <p>Biomedical Engineering Association - PoliMI</p>
             <p className="mt-2 text-xs text-gray-500">&copy; {currentYear}</p>
           </footer>
