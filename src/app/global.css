@@ -26,6 +26,7 @@ h1 {
 .home-hero-title,
 .home-hero-title :is(p, h1, h2, h3, h4, h5, h6) {
   font-family: "Segoe UI", sans-serif;
+  font-size: clamp(30px, 5.5vw, 56px);
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.3333333333;
@@ -43,8 +44,9 @@ strong {
 /* Use the same family throughout the site, including legacy display classes. */
 html, body, body :where(*) { font-family: "Segoe UI", sans-serif !important; }
 .section-title {
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: 600;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 400;
+  text-transform: uppercase;
   line-height: 1.15;
 }
-.section-title :is(p,h1,h2,h3,h4,strong) { font-size: inherit; font-weight: 600 !important; line-height: inherit; }
+.section-title :is(p,h1,h2,h3,h4,strong) { font-size: inherit; font-weight: 400 !important; line-height: inherit; text-transform: inherit; }

@@ -14,7 +14,7 @@ const Welcome: FC<WelcomeProps> = ({ slice }) => {
             <PrismicRichText field={slice.primary.above_title} />
           </div>
 
-          <div className="home-hero-title text-3xl md:text-4xl lg:text-5xl pb-4">
+          <div className="home-hero-title pb-4">
             <PrismicRichText field={slice.primary.title} />
           </div>
 

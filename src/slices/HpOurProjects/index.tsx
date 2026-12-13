@@ -483,9 +483,9 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
               </button>
             </div>
 
-              <Link href="/projects" className="justify-self-center sm:justify-self-end inline-flex items-center gap-3 px-5 py-3 border border-white/30 rounded-lg text-white hover:bg-white hover:text-black transition-all duration-300 group">
-                <span>See projects list</span>
-                <Image src="/Images/rightArrow.svg" alt="" width={20} height={20} className="group-hover:invert transition-all" />
+              <Link href="/projects" className="justify-self-center sm:justify-self-end inline-flex items-center gap-3 py-2 text-white hover:opacity-70 transition-opacity duration-200 group">
+                <span className="underline underline-offset-4">See projects list</span>
+                <Image src="/Images/rightArrow.svg" alt="" width={20} height={20} className="transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
