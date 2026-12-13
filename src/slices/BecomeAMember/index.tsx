@@ -9,7 +9,7 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
   const isWithQR = slice.variation === "withQr";
 
   return (
-    <section className="pt-6 pb-12 md:pt-8 md:pb-16 lg:pt-10 lg:pb-24 w-full">
+    <section id="become-a-member" className="pt-6 pb-12 md:pt-8 md:pb-16 lg:pt-10 lg:pb-24 w-full">
       <div>
         {/* Header Sezione */}
         <div className="text-center mb-8 md:mb-10 lg:mb-12">

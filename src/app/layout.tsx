@@ -4,6 +4,7 @@ import "./global.css";
 import { createClient, repositoryName } from "@/prismicio";
 import { PrismicPreview } from "@prismicio/next";
 import Header from "./Header";
+import Typography from "@/components/site/Typography";
 
 export const metadata: Metadata = {
   title: "Biomedical Engineering Association - PoliMI",
@@ -35,6 +36,7 @@ export default async function RootLayout({
             <p>Biomedical Engineering Association - PoliMI</p>
             <p className="mt-2 text-xs text-gray-500">&copy; {currentYear}</p>
           </footer>
+          <Typography />
           <PrismicPreview repositoryName={repositoryName} />
         </div>
       </body>
