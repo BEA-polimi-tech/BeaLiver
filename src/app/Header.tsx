@@ -48,6 +48,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
     };
     return priority(a.link) - priority(b.link);
   });
+  const ctaButton = settings.data.button;
   const logo = settings.data.logo;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -79,7 +80,13 @@ const Header: FC<HeaderProps> = ({ settings }) => {
 
         {/* BOTTONE JOIN US DESKTOP (Destra) */}
         <div className="hidden lg:block shrink-0">
-          <Link href="/#become-a-member" className={`inline-block px-4 py-3 border border-white/15 bg-white/[0.065] backdrop-blur-md rounded-lg text-white uppercase tracking-widest text-[16px] font-normal hover:bg-white/15 hover:border-white/40 transition-all duration-300 opacity-100`}>Join us</Link>
+          {ctaButton && (
+            <PrismicNextLink
+              field={ctaButton}
+              aria-current={isActive(ctaButton) ? "page" : undefined}
+              className={`inline-block px-4 py-3 border border-white/15 bg-white/[0.065] backdrop-blur-md rounded-lg text-white uppercase tracking-widest text-[16px] font-normal hover:bg-white/15 hover:border-white/40 transition-all duration-300 opacity-100`}
+            />
+          )}
         </div>
 
         {/* HAMBURGER BUTTON (Mobile/Tablet) */}
@@ -125,7 +132,15 @@ const Header: FC<HeaderProps> = ({ settings }) => {
             </div>
           ))}
 
-          <Link href="/#become-a-member" onClick={() => setMobileMenuOpen(false)} className={`inline-block px-6 py-3 border border-white/15 bg-white/[0.065] backdrop-blur-md rounded-lg text-white uppercase tracking-widest text-[16px] font-normal hover:bg-white/15 hover:border-white/40 transition-all duration-300 mt-2 opacity-100`}>Join us</Link>
+          {ctaButton && (
+            <div onClick={() => setMobileMenuOpen(false)}>
+              <PrismicNextLink
+                field={ctaButton}
+                aria-current={isActive(ctaButton) ? "page" : undefined}
+                className={`inline-block px-6 py-3 border border-white/15 bg-white/[0.065] backdrop-blur-md rounded-lg text-white uppercase tracking-widest text-[16px] font-normal hover:bg-white/15 hover:border-white/40 transition-all duration-300 mt-2 opacity-100`}
+              />
+            </div>
+          )}
         </div>
       </div>
     </header>
