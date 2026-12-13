@@ -72,7 +72,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
               <PrismicNextLink
                 field={item.link}
                 aria-current={isActive(item.link) ? "page" : undefined}
-                className={`text-[18px] font-extralight neutralFace transition-opacity hover:opacity-100 ${isActive(item.link) ? "text-white opacity-100" : "text-white opacity-50"}`}
+                className={`text-[18px] font-normal neutralFace transition-opacity hover:opacity-100 ${isActive(item.link) ? "text-white opacity-100" : "text-white opacity-50"}`}
               />
             </div>
           ))}
@@ -84,7 +84,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
             <PrismicNextLink
               field={ctaButton}
               aria-current={isActive(ctaButton) ? "page" : undefined}
-              className={`inline-block px-4 py-3 border border-white rounded-lg text-white uppercase tracking-widest text-[18px] hover:bg-white hover:text-black hover:opacity-100 transition-all duration-300 ${isActive(ctaButton) ? "opacity-100" : "opacity-50"}`}
+              className={`inline-block px-4 py-3 border border-white/15 bg-white/[0.065] backdrop-blur-md rounded-lg text-white uppercase tracking-widest text-[16px] font-normal hover:bg-white/15 hover:border-white/40 transition-all duration-300 opacity-100`}
             />
           )}
         </div>
@@ -127,7 +127,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
               <PrismicNextLink
                 field={item.link}
                 aria-current={isActive(item.link) ? "page" : undefined}
-                className={`text-[18px] font-extralight neutralFace transition-opacity hover:opacity-100 ${isActive(item.link) ? "text-white opacity-100" : "text-white opacity-50"}`}
+                className={`text-[18px] font-normal neutralFace transition-opacity hover:opacity-100 ${isActive(item.link) ? "text-white opacity-100" : "text-white opacity-50"}`}
               />
             </div>
           ))}
@@ -137,7 +137,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
               <PrismicNextLink
                 field={ctaButton}
                 aria-current={isActive(ctaButton) ? "page" : undefined}
-                className={`inline-block px-6 py-3 border border-white rounded-lg text-white uppercase tracking-widest text-[18px] hover:bg-white hover:text-black hover:opacity-100 transition-all duration-300 mt-2 ${isActive(ctaButton) ? "opacity-100" : "opacity-50"}`}
+                className={`inline-block px-6 py-3 border border-white/15 bg-white/[0.065] backdrop-blur-md rounded-lg text-white uppercase tracking-widest text-[16px] font-normal hover:bg-white/15 hover:border-white/40 transition-all duration-300 mt-2 opacity-100`}
               />
             </div>
           )}

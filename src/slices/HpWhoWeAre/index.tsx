@@ -1,5 +1,4 @@
 import { FC } from "react";
-import Link from "next/link";
 import { Content } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
@@ -8,7 +7,7 @@ export type HpAboutProps = SliceComponentProps<Content.HpAboutSlice>;
 
 const HpAbout: FC<HpAboutProps> = ({ slice }) => {
   return (
-    <div id="home-who-we-are" className="py-12 md:py-16 lg:py-24 scroll-mt-8">
+    <div id="home-who-we-are" className="pt-12 md:pt-16 lg:pt-24 pb-8 scroll-mt-8">
 
       <h2 className="text-white section-title text-center">Grow, connect, innovate</h2>
 
@@ -40,23 +39,7 @@ const HpAbout: FC<HpAboutProps> = ({ slice }) => {
         </div>
       </div>
 
-      <div className="mt-8 md:mt-12 bg-white/10 rounded-2xl backdrop-blur-sm mx-auto w-full md:w-2/3 p-5 md:p-7">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
-          <div className="text-base md:text-lg font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent text-center">
-            <PrismicRichText field={slice.primary.below_card_title} />
-          </div>
 
-          <Link
-            href="/contacts#contact-form"
-            className="group shrink-0 inline-flex items-center gap-2 border text-sm border-white rounded-lg px-6 py-2 text-white hover:bg-white hover:text-black transition-colors"
-          >
-            Of course
-            <span className="text-lg font-bold transition-transform group-hover:translate-x-1">
-              &#8594;
-            </span>
-          </Link>
-        </div>
-      </div>
     </div>
   );
 };

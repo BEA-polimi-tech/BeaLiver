@@ -9,21 +9,19 @@ const Welcome: FC<WelcomeProps> = ({ slice }) => {
   return (
     <>
       <div className="-mt-2 md:-mt-4 lg:-mt-6 flex flex-col lg:flex-row mx-auto justify-between items-center pb-4 md:pb-5 lg:pb-6 gap-8 lg:gap-0">
-        <span className="p-0 md:p-4 lg:p-6 text-white text-center lg:text-left">
+        <div className="min-w-0 p-0 md:p-4 lg:py-6 lg:pr-4 text-white text-center lg:text-left">
 
-          <div className="home-hero-title pb-4">
-            <PrismicRichText field={slice.primary.title} />
-          </div>
+          <h1 id="homepage-hero-title" className="home-hero-title pb-4">Biomedical<br />Engineering<br />Association</h1>
 
           <div className="text-sm md:text-base text-gray-100">
             <PrismicRichText field={slice.primary.under_title} />
           </div>
-        </span>
+        </div>
 
-        <span className="w-full lg:w-auto flex justify-center">
+        <span className="w-full lg:w-[38%] lg:shrink-0 flex justify-center">
           <PrismicNextImage
             field={slice.primary.image}
-            className="max-w-[280px] md:max-w-[350px] lg:max-w-none"
+            className="w-full max-w-[280px] md:max-w-[350px] lg:max-w-full h-auto"
           />
         </span>
       </div>

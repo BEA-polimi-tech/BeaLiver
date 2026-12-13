@@ -27,7 +27,7 @@ h1 {
 .home-hero-title :is(p, h1, h2, h3, h4, h5, h6) {
   font-family: "Segoe UI", sans-serif;
   font-size: clamp(30px, 6.25vw, 64px);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1.1;
   text-transform: uppercase;
@@ -38,7 +38,7 @@ h1 {
 }
 
 strong {
-  font-weight: 900 !important;
+  font-weight: 400 !important;
 }
 
 /* Use the same family throughout the site, including legacy display classes. */
@@ -62,3 +62,8 @@ html, body, body :where(*) { font-family: "Segoe UI", sans-serif !important; }
 
 .event-date, .event-date :where(*) { font-weight: 400 !important; }
 .event-date strong, .event-date b { font-weight: 400 !important; }
+
+/* Global typography cap, including CMS rich text and component styles. */
+body, body * { font-weight: 400 !important; }
+#homepage-hero-title, #homepage-hero-title * { font-size: clamp(30px, 6vw, 64px) !important; line-height: 1.1 !important; }
+@media (min-width: 1024px) { #homepage-hero-title, #homepage-hero-title * { font-size: 64px !important; } }
