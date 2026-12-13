@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const shortWords = /(?:^|[^\p{L}\p{N}])((?:a|an|the|of|to|in|on|at|by|for|from|with|as|or|and|but|nor|so|yet|if|than|via|into|onto|upon|over|under|about|after|before|through|within|without|between|among|during|against|toward|towards|per|up|off|out|is|are|be|it|its|we|you|our|your|di|da|su|con|tra|fra|il|lo|la|i|gli|le|un|una|uno|e|o|al|del|nel|в|во|к|ко|с|со|у|о|об|от|до|за|на|по|из|и|а|но|не))(?=[ \t\r\n]+[\p{L}\p{N}])/giu;
+const shortWords = /(?:^|[^\p{L}\p{N}])(\p{L}{2})(?=[ \t\r\n]+[\p{L}\p{N}])/gu;
 const protectedText = /https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi;
 const excluded = "script,style,noscript,textarea,input,select,option,pre,code,svg,math,[contenteditable=true],[data-no-typography]";
 const blockTags = /^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|DD|DIV|DL|DT|FIGCAPTION|FIGURE|FOOTER|FORM|H[1-6]|HEADER|HR|LI|MAIN|NAV|OL|P|SECTION|TABLE|TD|TH|TR|UL|BR)$/;
