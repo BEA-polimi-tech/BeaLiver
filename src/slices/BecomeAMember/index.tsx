@@ -25,9 +25,8 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
         {/* Container Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 mb-8 md:mb-12 lg:mb-16">
           {/* Card Sinistra: Base Member */}
-          <a href={registrationUrl} target="_blank" rel="noopener noreferrer" aria-label="Register as a Base Member (opens in a new tab)" className="group relative p-6 md:p-8 lg:p-12 flex flex-col rounded-xl border border-white/15 bg-white/[0.065] backdrop-blur-md hover:bg-white/10 hover:border-white/40 transition-colors focus-visible:outline-2 focus-visible:outline-white">
-            <span aria-hidden="true" className="absolute right-4 top-4 text-xl text-white/85">↗</span>
-            <div className="space-y-4">
+          <a href={registrationUrl} target="_blank" rel="noopener noreferrer" aria-label="Register as a Base Member (opens in a new tab)" className="group relative p-6 md:p-8 lg:p-12 flex flex-col items-center text-center rounded-xl border border-white/15 bg-white/[0.065] backdrop-blur-md hover:bg-white/10 hover:border-white/40 transition-colors focus-visible:outline-2 focus-visible:outline-white">
+            <div className="w-full space-y-4 text-center">
               <div className="text-white text-xl md:text-2xl uppercase tracking-wide">
                 <PrismicRichText field={slice.primary.membertitle} />
               </div>
@@ -43,16 +42,16 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
               )}
             </div>
 
-            <div className="space-y-6 md:space-y-10 mt-8 md:mt-12">
+            <div className="w-full max-w-md space-y-6 md:space-y-10 mt-8 md:mt-12">
               {slice.primary.basemember.map((item, index) => (
-                <div key={index} className="flex items-start gap-4">
-                  <div className="shrink-0 pt-1">
+                <div key={index} className="flex items-center justify-center gap-4">
+                  <div className="shrink-0">
                     <PrismicNextImage
                       field={item.icon}
                       className="w-6 h-6 object-contain"
                     />
                   </div>
-                  <div className="text-white/85 text-base md:text-lg font-light">
+                  <div className="min-w-0 flex-1 text-center text-white/85 text-base md:text-lg font-light">
                     <PrismicRichText field={item.description} />
                   </div>
                 </div>
@@ -61,13 +60,12 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
           </a>
 
           {/* Card Destra: Bealiver (ANIMATA IN HOVER) */}
-          <a href={registrationUrl} target="_blank" rel="noopener noreferrer" aria-label="Register as a BEAliver (opens in a new tab)" className="relative group p-6 md:p-8 lg:p-12 rounded-xl overflow-hidden bg-[url('/Images/memberBg.png')] bg-cover bg-top shadow-2xl transition-all duration-500 ease-out hover:shadow-red-900/20 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-white">
-            <span aria-hidden="true" className="absolute right-4 top-4 z-20 text-xl text-white/85">↗</span>
+          <a href={registrationUrl} target="_blank" rel="noopener noreferrer" aria-label="Register as a BEAliver (opens in a new tab)" className="relative group flex flex-col items-center text-center p-6 md:p-8 lg:p-12 rounded-xl overflow-hidden bg-[url('/Images/memberBg.png')] bg-cover bg-top shadow-2xl transition-all duration-500 ease-out hover:shadow-red-900/20 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-white">
             {/* Effetto luce rossa che si intensifica in hover */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/20 blur-[100px] rounded-full pointer-events-none transition-all duration-700 group-hover:bg-red-500/40 group-hover:scale-150"></div>
 
-            <div className="relative z-10">
-              <div className="space-y-4">
+            <div className="relative z-10 w-full">
+              <div className="w-full space-y-4 text-center">
                 <div className="text-white text-xl md:text-2xl uppercase tracking-wide">
                   <PrismicRichText field={slice.primary.bealivertitle} />
                 </div>
@@ -87,16 +85,16 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
                 <PrismicRichText field={slice.primary.bealiver_under_title} />
               </div>
 
-              <div className="space-y-6 md:space-y-10">
+              <div className="mx-auto w-full max-w-md space-y-6 md:space-y-10">
                 {slice.primary.believer.map((item, index) => (
-                  <div key={index} className="flex items-start gap-4">
-                    <div className="shrink-0 pt-1">
+                  <div key={index} className="flex items-center justify-center gap-4">
+                    <div className="shrink-0">
                       <PrismicNextImage
                         field={item.icon}
                         className="w-6 h-6 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:translate-x-1"
                       />
                     </div>
-                    <div className="text-white/85 text-base md:text-lg font-light">
+                    <div className="min-w-0 flex-1 text-center text-white/85 text-base md:text-lg font-light">
                       <PrismicRichText field={item.description} />
                     </div>
                   </div>

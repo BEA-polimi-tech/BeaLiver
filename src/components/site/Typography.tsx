@@ -3,31 +3,46 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const shortWords = /(^|[^\p{L}\p{N}\u00a0])(a|an|the|of|to|in|on|at|by|for|from|with|as|or|and|but|per|di|da|in|su|con|tra|fra|il|lo|la|i|gli|le|un|una|e|o|a|в|во|к|ко|с|со|у|о|об|от|до|за|на|по|из|и|а|но|не) +(?=[\p{L}\p{N}])/giu;
+const shortWords = /(?:^|[^\p{L}\p{N}])((?:a|an|the|of|to|in|on|at|by|for|from|with|as|or|and|but|nor|so|yet|if|than|via|into|onto|upon|over|under|about|after|before|through|within|without|between|among|during|against|toward|towards|per|up|off|out|is|are|be|it|its|we|you|our|your|di|da|su|con|tra|fra|il|lo|la|i|gli|le|un|una|uno|e|o|al|del|nel|в|во|к|ко|с|со|у|о|об|от|до|за|на|по|из|и|а|но|не))(?=[ \t\r\n]+[\p{L}\p{N}])/giu;
+const protectedText = /https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi;
 const excluded = "script,style,noscript,textarea,input,select,option,pre,code,svg,math,[contenteditable=true],[data-no-typography]";
+const blockTags = /^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|DD|DIV|DL|DT|FIGCAPTION|FIGURE|FOOTER|FORM|H[1-6]|HEADER|HR|LI|MAIN|NAV|OL|P|SECTION|TABLE|TD|TH|TR|UL|BR)$/;
 
-function fixText(node: Text) {
-  if (node.parentElement?.closest(excluded)) return;
-  const before = node.data;
-  if (!before.trim()) return;
-  // Do not touch URLs, email addresses, or whitespace in code and controls.
-  const after = before.split(/(https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]{2,})/gi).map((part, index) =>
-    index % 2 ? part : part.replace(shortWords, "$1$2\u00a0")
-  ).join("");
-  if (after !== before) node.data = after;
+function fixRun(nodes: Text[]) {
+  if (!nodes.length) return;
+  const source = nodes.map(node => node.data).join("");
+  const protectedRanges = Array.from(source.matchAll(protectedText), m => [m.index!, m.index! + m[0].length]);
+  const spaces = new Set<number>();
+  // Look ahead rather than consuming whitespace: consecutive short words are all handled.
+  for (const match of source.matchAll(shortWords)) {
+    const start = match.index! + match[0].length;
+    if (protectedRanges.some(([a,b]) => start >= a && start < b)) continue;
+    const whitespace = source.slice(start).match(/^[ \t\r\n]+/)?.[0] ?? "";
+    for (let i = 0; i < whitespace.length; i++) spaces.add(start + i);
+  }
+  let offset = 0;
+  for (const node of nodes) {
+    const before = node.data;
+    const after = before.split("").map((char,i) => spaces.has(offset+i) ? "\u00a0" : char).join("");
+    if (before !== after) node.data = after;
+    offset += before.length;
+  }
 }
 
-function fixTree(root: Node) {
-  if (root.nodeType === Node.TEXT_NODE) { fixText(root as Text); return; }
-  if (root.nodeType !== Node.ELEMENT_NODE) return;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode(node) {
-      return (node.parentElement?.closest(excluded))
-        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-    },
-  });
-  let node: Node | null;
-  while ((node = walker.nextNode())) fixText(node as Text);
+function fixTree(root: Element) {
+  let run: Text[] = [];
+  const flush = () => { fixRun(run); run = []; };
+  function visit(node: Node) {
+    if (node.nodeType === Node.TEXT_NODE) { run.push(node as Text); return; }
+    if (!(node instanceof Element)) return;
+    if (node.matches(excluded)) { flush(); return; }
+    const block = blockTags.test(node.tagName) || /^(block|flex|grid|table|inline-flex|inline-grid|list-item)/.test(getComputedStyle(node).display);
+    if (block) flush();
+    for (const child of node.childNodes) visit(child);
+    if (block) flush();
+  }
+  visit(root);
+  flush();
 }
 
 export default function Typography() {
