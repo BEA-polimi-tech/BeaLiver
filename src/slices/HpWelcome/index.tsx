@@ -10,9 +10,6 @@ const Welcome: FC<WelcomeProps> = ({ slice }) => {
     <>
       <div className="-mt-2 md:-mt-4 lg:-mt-6 flex flex-col lg:flex-row mx-auto justify-between items-center pb-4 md:pb-5 lg:pb-6 gap-8 lg:gap-0">
         <span className="p-0 md:p-4 lg:p-6 text-white text-center lg:text-left">
-          <div className="text-gray-400 pb-3 text-sm">
-            <PrismicRichText field={slice.primary.above_title} />
-          </div>
 
           <div className="home-hero-title pb-4">
             <PrismicRichText field={slice.primary.title} />

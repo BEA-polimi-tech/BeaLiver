@@ -39,6 +39,14 @@ const Header: FC<HeaderProps> = ({ settings }) => {
       const url = new URL(href, "https://www.beapolimi.it");
       return !((url.hostname === "www.beapolimi.it" || url.hostname === "beapolimi.it") && (url.pathname === "/" || url.pathname.replace(/\/+$/, "") === "/home"));
     } catch { return true; }
+  }).sort((a, b) => {
+    const priority = (field: Parameters<typeof asLink>[0]) => {
+      const href = asLink(field);
+      if (!href) return 1;
+      try { return new URL(href, "https://www.beapolimi.it").pathname.replace(/\/+$/, "") === "/projects" ? 0 : 1; }
+      catch { return 1; }
+    };
+    return priority(a.link) - priority(b.link);
   });
   const ctaButton = settings.data.button;
   const logo = settings.data.logo;

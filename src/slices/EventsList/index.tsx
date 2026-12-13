@@ -41,7 +41,7 @@ const Filters: FC<FiltersProps> = ({ slice }) => {
               <PrismicRichText field={item.item_description} />
             </div>
 
-            <div className="text-white opacity-80">
+            <div className="event-date text-white opacity-80 font-normal">
               <PrismicRichText field={item.item_info} />
             </div>
           </div>
@@ -68,7 +68,7 @@ const Filters: FC<FiltersProps> = ({ slice }) => {
               <PrismicRichText field={item.item_description} />
             </div>
 
-            <div className="text-white opacity-80">
+            <div className="event-date text-white opacity-80 font-normal">
               <PrismicRichText field={item.item_info} />
             </div>
           </div>

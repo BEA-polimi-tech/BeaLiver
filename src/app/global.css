@@ -26,7 +26,7 @@ h1 {
 .home-hero-title,
 .home-hero-title :is(p, h1, h2, h3, h4, h5, h6) {
   font-family: "Segoe UI", sans-serif;
-  font-size: clamp(30px, 6.25vw, 60px);
+  font-size: clamp(30px, 6.25vw, 64px);
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.1;
@@ -59,3 +59,6 @@ html, body, body :where(*) { font-family: "Segoe UI", sans-serif !important; }
   body:has(#projects-overview) main { flex: 1; display: flex; flex-direction: column; }
   body:has(#projects-overview) .site-footer { flex-shrink: 0; margin-top: 12px; padding-top: 12px; padding-bottom: 12px; }
 }
+
+.event-date, .event-date :where(*) { font-weight: 400 !important; }
+.event-date strong, .event-date b { font-weight: 400 !important; }

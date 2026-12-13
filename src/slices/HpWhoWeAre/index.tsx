@@ -10,9 +10,7 @@ const HpAbout: FC<HpAboutProps> = ({ slice }) => {
   return (
     <div id="home-who-we-are" className="py-12 md:py-16 lg:py-24 scroll-mt-8">
 
-      <div className="text-white section-title text-center">
-        <PrismicRichText field={slice.primary.title} />
-      </div>
+      <h2 className="text-white section-title text-center">Grow, connect, innovate</h2>
 
       <div className="flex flex-col md:flex-row items-start gap-6 pt-8 font-light">
         <div className="w-full md:w-1/2">
@@ -23,9 +21,6 @@ const HpAbout: FC<HpAboutProps> = ({ slice }) => {
         </div>
 
         <div className="w-full md:w-1/2 text-white p-0 md:p-4">
-          <div className="text-xl md:text-2xl mb-4 md:mb-8">
-            <PrismicRichText field={slice.primary.cardtitle} />
-          </div>
 
           <div className="text-sm md:text-base mb-6 [&_p]:mb-4">
             <PrismicRichText field={slice.primary.description} />
