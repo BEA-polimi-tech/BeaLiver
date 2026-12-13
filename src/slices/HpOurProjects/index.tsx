@@ -22,7 +22,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
     "3d-printing-course": "Our beginner and advanced courses cover the 3D printing workflow, from CAD modelling to FDM fabrication, with hands-on experience in materials, slicing and prototyping.",
     "fes-bike": "-",
     "meeva": "Students design and integrate a wearable system of biomedical sensors to monitor astronauts’ health during extra-vehicular activities in the Asclepios analog lunar mission, in collaboration with PoliSpace.",
-    "python-course": "An introductory Python course for students. Further details about the current edition are to be confirmed.",
+    "python-course": "Students learn Python programming and develop their own programs and AI models through hands-on projects, exploring Machine Learning, Neural Networks and AI-assisted coding.",
     "bci-course": "A proposed practical introduction to brain–computer interfaces, exploring motor imagery and the acquisition and processing of brain-signal data.",
     "invox": "Students combine biosignal processing, embedded electronics, and machine learning to build a wearable silent speech interface that decodes unvoiced speech from facial muscle activity and movement data.",
     "bea-polimi-innovators": "Students bridge biomedical engineering, clinical needs, and entrepreneurship through MedTech meetups, hospital collaborations, and innovation challenges, supported by the Polimi Innovators ecosystem.",
@@ -59,10 +59,10 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   );
   const carouselCards = projects.map((project) => {
     const existing = cards.find((card) => normalise(asText(card.title)) === normalise(project.name) || (project.slug === "3d-printing-course" && normalise(asText(card.title)) === "3dprintingcourse20"));
-    if (existing) return { ...existing, category: project.slug === "bea-polimi-innovators" ? paragraph("All Levels") : project.slug === "3d-printing-course" ? paragraph("Beginner & Advanced Levels") : existing.category, title: project.slug === "3d-printing-course" ? paragraph("3D Printing Courses") : existing.title, description: paragraph(descriptions[project.slug] || "-") } as (typeof cards)[number];
+    if (existing) return { ...existing, category: project.slug === "bea-polimi-innovators" ? paragraph("All Levels") : project.slug === "3d-printing-course" ? paragraph("Beginner & Advanced Levels") : project.slug === "python-course" ? paragraph("Beginner Level") : existing.category, title: project.slug === "3d-printing-course" ? paragraph("3D Printing Courses") : existing.title, description: paragraph(descriptions[project.slug] || "-") } as (typeof cards)[number];
     return {
       image: {},
-      category: paragraph(project.slug === "bea-polimi-innovators" ? "All Levels" : project.slug === "3d-printing-course" ? "Beginner & Advanced Levels" : project.type),
+      category: paragraph(project.slug === "bea-polimi-innovators" ? "All Levels" : project.slug === "3d-printing-course" ? "Beginner & Advanced Levels" : project.slug === "python-course" ? "Beginner Level" : project.type),
       title: paragraph(project.name),
       description: paragraph(descriptions[project.slug] || "-"),
       competenze: paragraph("-"),
@@ -144,6 +144,43 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/autodesk/ffffff" className="h-10 w-10 object-contain" alt="Autodesk Fusion 360" />
             <span>Fusion 360</span>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+  const pythonDetails = (
+    <>
+      <div>
+        <div className="text-gray-400 text-xs mb-2">Competences:</div>
+        <div className="text-gray-300 text-sm font-light">
+          <p>Required: No previous programming experience.</p>
+          <p>Acquired: Python programming, basics of data analysis, Machine Learning and Deep Learning.</p>
+        </div>
+      </div>
+      <div>
+        <div className="text-gray-400 text-xs mb-5">Technology:</div>
+        <div className="grid grid-cols-4 w-full max-w-[384px] gap-y-5 text-white text-xs">
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/python/ffffff" className="h-10 w-10 object-contain" alt="Python" />
+            <span>Python &amp; Libraries</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/pytorch/ffffff" className="h-10 w-10 object-contain" alt="PyTorch" />
+            <span>PyTorch</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/jupyter/ffffff" className="h-10 w-10 object-contain" alt="Jupyter Notebook" />
+            <span>Jupyter Notebook</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="AI coding assistants">
+              <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 5l-4 14M19 1v4m-2-2h4"/>
+            </svg>
+            <span>AI Coding Assistants</span>
           </div>
         </div>
       </div>
@@ -282,6 +319,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                     {projects[currentIndex].slug === "bea-polimi-innovators" && pieDetails}
                     {projects[currentIndex].slug === "meeva" && meevaDetails}
                     {projects[currentIndex].slug === "invox" && invoxDetails}
+                    {projects[currentIndex].slug === "python-course" && pythonDetails}
                   </div>
                 </div>
               </div>
@@ -312,6 +350,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                         {projects[(currentIndex + offset) % projects.length].slug === "bea-polimi-innovators" && pieDetails}
                         {projects[(currentIndex + offset) % projects.length].slug === "meeva" && meevaDetails}
                         {projects[(currentIndex + offset) % projects.length].slug === "invox" && invoxDetails}
+                        {projects[(currentIndex + offset) % projects.length].slug === "python-course" && pythonDetails}
                       </div>
                     </article>
                   );
@@ -343,7 +382,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                       {asText(currentCard.description).trim() ? <PrismicRichText field={currentCard.description} /> : "-"}
                     </div>
 
-                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "meeva" ? meevaDetails : projects[currentIndex].slug === "invox" ? invoxDetails : projects[currentIndex].slug === "beafrica" ? null : (
+                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "meeva" ? meevaDetails : projects[currentIndex].slug === "invox" ? invoxDetails : projects[currentIndex].slug === "python-course" ? pythonDetails : projects[currentIndex].slug === "beafrica" ? null : (
                       <>
                     <div>
                       <div className="text-gray-400 text-xs mb-2">
