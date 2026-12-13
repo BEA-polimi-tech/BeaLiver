@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { Content } from "@prismicio/client";
-import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
+import { SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 
 export type WelcomeProps = SliceComponentProps<Content.WelcomeSlice>;
@@ -18,7 +18,7 @@ const Welcome: FC<WelcomeProps> = ({ slice }) => {
             Association
           </h1>
           <div className="homepage-hero-subtitle uppercase tracking-[0.04em] text-white/95">
-            <PrismicRichText field={slice.primary.under_title} />
+            Student association of<br /><span className="whitespace-nowrap">Politecnico di Milano</span>
           </div>
         </div>
         <div className="homepage-logo-slot">
