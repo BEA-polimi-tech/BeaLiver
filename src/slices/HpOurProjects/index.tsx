@@ -59,11 +59,11 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   );
   const carouselCards = projects.map((project) => {
     const existing = cards.find((card) => normalise(asText(card.title)) === normalise(project.name) || (project.slug === "3d-printing-course" && normalise(asText(card.title)) === "3dprintingcourse20"));
-    if (existing) return { ...existing, category: project.slug === "bea-polimi-innovators" ? paragraph("All Levels") : project.slug === "3d-printing-course" ? paragraph("Beginner & Advanced Levels") : project.slug === "python-course" ? paragraph("Beginner Level") : project.slug === "bci-course" ? paragraph("Medium–High Level") : existing.category, title: project.slug === "3d-printing-course" ? paragraph("3D Printing Courses") : project.slug === "bci-course" ? paragraph("Brain-Computer Interfaces") : existing.title, description: paragraph(descriptions[project.slug] || "-") } as (typeof cards)[number];
+    if (existing) return { ...existing, category: project.slug === "bea-polimi-innovators" ? paragraph("All Levels") : project.slug === "3d-printing-course" ? paragraph("Beginner & Advanced Levels") : project.slug === "python-course" ? paragraph("Beginner Level") : project.slug === "bci-course" ? paragraph("Medium–High Level") : existing.category, title: project.slug === "3d-printing-course" ? paragraph("3D Printing Courses") : project.slug === "bci-course" ? paragraph("BCI courses") : existing.title, description: paragraph(descriptions[project.slug] || "-") } as (typeof cards)[number];
     return {
       image: {},
       category: paragraph(project.slug === "bea-polimi-innovators" ? "All Levels" : project.slug === "3d-printing-course" ? "Beginner & Advanced Levels" : project.slug === "python-course" ? "Beginner Level" : project.slug === "bci-course" ? "Medium–High Level" : project.type),
-      title: paragraph(project.slug === "bci-course" ? "Brain-Computer Interfaces" : project.name),
+      title: paragraph(project.slug === "bci-course" ? "BCI courses" : project.name),
       description: paragraph(descriptions[project.slug] || "-"),
       competenze: paragraph("-"),
       tecnologyimg: {},
@@ -77,9 +77,9 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
       <div><div className="text-gray-400 text-xs mb-5">Technology:</div>
         <div className="grid grid-cols-4 w-full max-w-[384px] gap-y-5 text-white text-xs">
           <div className="flex flex-col items-center gap-1 text-center"><svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" role="img" aria-label="FDM 3D printing"><path d="M4 21V3h16v18M3 21h18M7 18h10M8 4v4h8V4M9 8v3l3 2 3-2V8M12 13v2M9 16h6" /></svg><span>FDM printing</span></div>
-          <div className="flex flex-col items-center gap-1 text-center">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="https://cdn.simpleicons.org/autodesk/ffffff" className="h-10 w-10 object-contain" alt="Autodesk Fusion 360" /><span>Fusion 360</span></div>
-          <div className="flex flex-col items-center gap-1 text-center"><svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" role="img" aria-label="PrusaSlicer"><path d="M4 7 12 3l8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4" /></svg><span>PrusaSlicer</span></div>
-          <div className="flex flex-col items-center gap-1 text-center"><svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" role="img" aria-label="Revo Scan 6"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M8 10l4-2 4 2v4l-4 2-4-2v-4Zm0 0 4 2 4-2m-4 2v4" /></svg><span>Revo Scan 6</span></div>
+          <div className="flex flex-col items-center gap-1 text-center">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="https://cdn.simpleicons.org/autodesk/ffffff" className="h-10 w-10 object-contain" alt="Autodesk Fusion 360" /></div>
+          <div className="flex flex-col items-center gap-1 text-center"><svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" role="img" aria-label="PrusaSlicer"><path d="M4 7 12 3l8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4" /></svg><span>Slicing</span></div>
+          <div className="flex flex-col items-center gap-1 text-center"><svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" role="img" aria-label="Revo Scan 6"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M8 10l4-2 4 2v4l-4 2-4-2v-4Zm0 0 4 2 4-2m-4 2v4" /></svg><span>3D scanning</span></div>
         </div>
       </div>
     </>
@@ -99,12 +99,12 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/arduino/ffffff" className="h-10 w-10 object-contain" alt="Arduino" />
-            <span>Arduino</span>
+            
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/cplusplus/ffffff" className="h-10 w-10 object-contain" alt="C/C++" />
-            <span>C/C++</span>
+            
           </div>
         </div>
       </div>
@@ -128,22 +128,22 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
               <path d="M12 2v5m8-5v5m8-5v5M12 33v5m8-5v5m8-5v5M2 12h5m-5 8h5m-5 8h5m26-16h5m-5 8h5m-5 8h5" />
               <text x="20" y="23" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold">STM</text>
             </svg>
-            <span>STM32</span>
+            <span>Microcontroller</span>
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/python/ffffff" className="h-10 w-10 object-contain" alt="Python" />
-            <span>Python</span>
+            
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/cplusplus/ffffff" className="h-10 w-10 object-contain" alt="C/C++" />
-            <span>C/C++</span>
+            
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/autodesk/ffffff" className="h-10 w-10 object-contain" alt="Autodesk Fusion 360" />
-            <span>Fusion 360</span>
+            
           </div>
         </div>
       </div>
@@ -164,17 +164,17 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/python/ffffff" className="h-10 w-10 object-contain" alt="Python" />
-            <span>Python &amp; Libraries</span>
+            
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/pytorch/ffffff" className="h-10 w-10 object-contain" alt="PyTorch" />
-            <span>PyTorch</span>
+            
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/jupyter/ffffff" className="h-10 w-10 object-contain" alt="Jupyter Notebook" />
-            <span>Jupyter Notebook</span>
+            
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="AI coding assistants">
@@ -203,12 +203,12 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
               <path d="M2 17a10 10 0 0 1 20 0M3 16c5-5 13-5 18 0M7 8l2 5m8-5-2 5M12 7v5"/>
               <circle cx="2.5" cy="17" r="1.5" fill="currentColor"/><circle cx="21.5" cy="17" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/>
             </svg>
-            <span>EEG / EPOC X</span>
+            <span>EEG</span>
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://cdn.simpleicons.org/python/ffffff" className="h-10 w-10 object-contain" alt="Python" />
-            <span>Python</span>
+            
           </div>
           <div className="flex flex-col items-center gap-1 text-center">
             <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Computer Vision / Simulation">
