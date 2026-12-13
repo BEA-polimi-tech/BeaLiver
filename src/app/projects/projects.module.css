@@ -40,3 +40,20 @@
 }
 
 @media (min-width: 701px) and (max-height: 740px) { .cover { padding-bottom: 36px; } .grid { padding-top: 36px; } }
+
+/* On desktop only the right-hand details pane scrolls. */
+@media (min-width: 701px) {
+  .projectPage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 28px 0 20px; }
+  .projectPage > .back { flex: none; align-self: flex-start; }
+  .layout { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .identity { position: static; align-self: start; max-height: 100%; }
+  .image { max-height: min(40dvh, 30dvh); }
+  .identity h1 { margin: 20px 0 16px; font-size: clamp(26px, min(5vw, 7dvh), 60px); }
+  .details { height: 100%; max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (min-width: 701px) and (max-height: 650px) {
+  .projectPage { padding: 12px 0; }
+  .layout { margin-top: 12px; }
+  .image { max-height: 22dvh; }
+  .identity h1 { margin: 12px 0 8px; font-size: clamp(24px, 5dvh, 40px); }
+}

@@ -112,3 +112,13 @@ body:has(.homepage-hero) > header { flex-shrink: 0; }
   .homepage-hero .hero-main-title { font-size: clamp(30px, 8.5vw, 64px); }
   .homepage-hero-subtitle, .homepage-hero-subtitle :is(p,h1,h2,h3,h4,h5,h6) { font-size: clamp(16px, 4vw, 24px); }
 }
+
+/* Lock the desktop project-detail shell to the viewport, not the document. */
+@media (min-width: 701px) {
+  html:has(#project-detail-view), body:has(#project-detail-view) { height: 100dvh; overflow: hidden; }
+  body:has(#project-detail-view) { display: flex; flex-direction: column; min-height: 0; }
+  body:has(#project-detail-view) > header { flex: none; }
+  body:has(#project-detail-view) .site-content { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body:has(#project-detail-view) main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body:has(#project-detail-view) .site-footer { display: none; }
+}

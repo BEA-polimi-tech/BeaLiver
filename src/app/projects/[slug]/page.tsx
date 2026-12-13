@@ -9,7 +9,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
-  return <div className={styles.projectPage}>
+  return <div id="project-detail-view" className={styles.projectPage}>
     <Link href="/projects" className={styles.back}>← ALL PROJECTS</Link>
     <div className={styles.layout}>
       <div className={styles.identity}>
