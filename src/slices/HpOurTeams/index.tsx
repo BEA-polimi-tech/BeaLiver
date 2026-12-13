@@ -14,13 +14,13 @@ const HpJoinUs: FC<HpJoinUsProps> = ({ slice }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mx-auto items-start">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mx-auto items-stretch auto-rows-fr">
         {slice.primary.cards.map((card, index) => (
           <div
             key={index}
-            className="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-4 flex flex-col hover:bg-white/10 transition-colors duration-300"
+            className="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-4 flex h-full flex-col hover:bg-white/10 transition-colors duration-300"
           >
-            <div className="relative w-full aspect-video overflow-hidden rounded-lg mb-6 md:mb-8">
+            <div className="relative w-full shrink-0 aspect-video overflow-hidden rounded-lg mb-6 md:mb-8">
               <PrismicNextImage
                 field={card.image}
                 className="object-cover w-full h-full"

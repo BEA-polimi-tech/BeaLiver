@@ -58,13 +58,13 @@ const Header: FC<HeaderProps> = ({ settings }) => {
         </div>
 
         {/* NAVIGAZIONE DESKTOP (Centro) */}
-        <div className="hidden lg:flex items-center gap-8 xl:gap-12">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8">
           {navigationLinks.map((item, index) => (
             <div key={index}>
               <PrismicNextLink
                 field={item.link}
                 aria-current={isActive(item.link) ? "page" : undefined}
-                className={`text-sm font-extralight neutralFace transition-opacity hover:opacity-100 ${isActive(item.link) ? "text-white opacity-100" : "text-white opacity-50"}`}
+                className={`text-[18px] font-extralight neutralFace transition-opacity hover:opacity-100 ${isActive(item.link) ? "text-white opacity-100" : "text-white opacity-50"}`}
               />
             </div>
           ))}
@@ -76,7 +76,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
             <PrismicNextLink
               field={ctaButton}
               aria-current={isActive(ctaButton) ? "page" : undefined}
-              className={`inline-block px-4 py-3 border border-white rounded-lg text-white uppercase tracking-widest text-xs hover:bg-white hover:text-black hover:opacity-100 transition-all duration-300 ${isActive(ctaButton) ? "opacity-100" : "opacity-50"}`}
+              className={`inline-block px-4 py-3 border border-white rounded-lg text-white uppercase tracking-widest text-[18px] hover:bg-white hover:text-black hover:opacity-100 transition-all duration-300 ${isActive(ctaButton) ? "opacity-100" : "opacity-50"}`}
             />
           )}
         </div>
@@ -119,7 +119,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
               <PrismicNextLink
                 field={item.link}
                 aria-current={isActive(item.link) ? "page" : undefined}
-                className={`text-base font-extralight neutralFace transition-opacity hover:opacity-100 ${isActive(item.link) ? "text-white opacity-100" : "text-white opacity-50"}`}
+                className={`text-[18px] font-extralight neutralFace transition-opacity hover:opacity-100 ${isActive(item.link) ? "text-white opacity-100" : "text-white opacity-50"}`}
               />
             </div>
           ))}
@@ -129,7 +129,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
               <PrismicNextLink
                 field={ctaButton}
                 aria-current={isActive(ctaButton) ? "page" : undefined}
-                className={`inline-block px-6 py-3 border border-white rounded-lg text-white uppercase tracking-widest text-xs hover:bg-white hover:text-black hover:opacity-100 transition-all duration-300 mt-2 ${isActive(ctaButton) ? "opacity-100" : "opacity-50"}`}
+                className={`inline-block px-6 py-3 border border-white rounded-lg text-white uppercase tracking-widest text-[18px] hover:bg-white hover:text-black hover:opacity-100 transition-all duration-300 mt-2 ${isActive(ctaButton) ? "opacity-100" : "opacity-50"}`}
               />
             </div>
           )}
