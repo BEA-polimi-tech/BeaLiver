@@ -134,6 +134,16 @@ body:has(.homepage-hero) > header { flex-shrink: 0; }
 @media (max-width: 1023px) { #become-a-member { scroll-margin-top: 90px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Align the logo with the three-line heading, excluding the subtitle. */
+@media (min-width: 769px) {
+  .homepage-hero-content { --hero-title-size: clamp(38px, 7.3vw, 96px); }
+  .homepage-logo-slot { align-self: start; height: calc(3 * var(--hero-title-size)); }
+  .homepage-hero-logo { max-height: 100%; }
+}
+@media (min-width: 769px) and (max-width: 1199px) {
+  .homepage-hero-content { --hero-title-size: clamp(38px, 6vw, 78px); }
+}
+
 /* Preserve the raised desktop composition while reclaiming the unused layout space. */
 @media (min-width: 769px) {
   .homepage-hero { position: relative; top: -128px; margin-bottom: -184px; }
