@@ -4,7 +4,7 @@ import { FC, useState } from "react";
 import { asText, Content } from "@prismicio/client";
 import projects from "@/app/projects/projects.json";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextImage } from "@prismicio/next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -319,8 +319,8 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
       {slice.variation !== "projectPage" && hasCards && currentCard && (
         <div className="mx-auto">
           {/* Header Sezione */}
-          <div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2">
-            <h2 className="text-white text-xl md:text-2xl font-light neutralFace">Discover our projects</h2>
+          <div className="text-center mb-8">
+            <h2 className="text-white section-title">Discover our projects</h2>
           </div>
 
           {/* Carosello Card */}
@@ -451,7 +451,9 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
             </div>
 
             {/* Navigazione Carosello */}
-            <div className="flex justify-center gap-4 mt-12">
+            <div className="mt-8 grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
+              <div className="hidden sm:block" aria-hidden="true" />
+              <div className="flex justify-center gap-4">
               <button
                 onClick={prevCard}
                 className="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-black text-white transition-all duration-300"
@@ -481,24 +483,11 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
               </button>
             </div>
 
-            {/* Bottone "See more projects" */}
-            {slice.primary.button_projects && (
-              <div className="pt-4 w-full flex justify-center mt-8">
-                <PrismicNextLink
-                  field={slice.primary.button_projects}
-                  className="inline-flex items-center gap-3 px-8 py-3 border border-white/30 rounded-lg text-white hover:bg-white hover:text-black transition-all duration-300 group"
-                >
-                  <span>See more projects</span>
-                  <Image
-                    src="/Images/rightArrow.svg"
-                    alt="Arrow right"
-                    width={20}
-                    height={20}
-                    className="group-hover:invert transition-all"
-                  />
-                </PrismicNextLink>
-              </div>
-            )}
+              <Link href="/projects" className="justify-self-center sm:justify-self-end inline-flex items-center gap-3 px-5 py-3 border border-white/30 rounded-lg text-white hover:bg-white hover:text-black transition-all duration-300 group">
+                <span>See projects list</span>
+                <Image src="/Images/rightArrow.svg" alt="" width={20} height={20} className="group-hover:invert transition-all" />
+              </Link>
+            </div>
           </div>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { FC } from "react";
+import Link from "next/link";
 import { Content } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
@@ -9,11 +10,11 @@ const HpAbout: FC<HpAboutProps> = ({ slice }) => {
   return (
     <div id="home-who-we-are" className="py-12 md:py-16 lg:py-24 scroll-mt-8">
 
-      <div className="text-white text-xl md:text-2xl font-light text-center">
+      <div className="text-white section-title text-center">
         <PrismicRichText field={slice.primary.title} />
       </div>
 
-      <div className="flex flex-col md:flex-row items-start gap-6 pt-8 md:pt-10 font-light">
+      <div className="flex flex-col md:flex-row items-start gap-6 pt-8 font-light">
         <div className="w-full md:w-1/2">
           <PrismicNextImage
             field={slice.primary.image}
@@ -50,15 +51,15 @@ const HpAbout: FC<HpAboutProps> = ({ slice }) => {
             <PrismicRichText field={slice.primary.below_card_title} />
           </div>
 
-          <PrismicNextLink
-            field={slice.primary.below_card_button}
+          <Link
+            href="/contacts#contact-form"
             className="group shrink-0 inline-flex items-center gap-2 border text-sm border-white rounded-lg px-6 py-2 text-white hover:bg-white hover:text-black transition-colors"
           >
-            Discover our vision
+            Of course
             <span className="text-lg font-bold transition-transform group-hover:translate-x-1">
               &#8594;
             </span>
-          </PrismicNextLink>
+          </Link>
         </div>
       </div>
     </div>

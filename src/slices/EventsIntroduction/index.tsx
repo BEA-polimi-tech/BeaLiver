@@ -23,7 +23,7 @@ const EventsIntroduction: FC<EventsIntroductionProps> = ({ slice }) => {
           <PrismicRichText field={above_title} />
         </div>
       )}
-      <div className="text-center neutralFace text-xl md:text-2xl mb-10 md:mb-12 lg:mb-14">
+      <div className="text-center section-title mb-8">
         <PrismicRichText field={title} />
       </div>
       <div className="text-sm md:text-base mb-10 md:mb-12 lg:mb-16">

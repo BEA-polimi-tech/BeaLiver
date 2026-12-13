@@ -36,11 +36,11 @@ const HpForm: FC<HpFormProps> = ({ slice }) => {
   return (
     <section className="pt-6 pb-12 md:pt-8 md:pb-16 lg:pt-10 lg:pb-20 w-full relative overflow-hidden">
       <div className="mx-auto">
-        <div className="text-center mb-8 md:mb-10 lg:mb-12">
+        <div className="text-center mb-8">
           <div className="text-gray-400 text-sm mb-3 md:mb-4">
             <PrismicRichText field={slice.primary.abovetitle} />
           </div>
-          <div className="text-white text-xl md:text-2xl font-light tracking-wide">
+          <div className="text-white section-title tracking-wide">
             <PrismicRichText field={slice.primary.title} />
           </div>
         </div>

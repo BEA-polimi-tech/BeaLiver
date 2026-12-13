@@ -238,7 +238,7 @@ const THEME = {
 } as CSSProperties;
 
 /* NeutralFace is the BEA display font, already loaded by the site. */
-const display = 'font-[NeutralFace,Lexend,system-ui,sans-serif] font-light uppercase tracking-[0.02em]';
+const display = 'font-sans font-light uppercase tracking-[0.02em]';
 const label = 'text-xs uppercase tracking-[0.12em] text-(--muted)';
 const btn =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-(--ink) px-[18px] text-[15px] text-(--ink) no-underline transition-colors hover:bg-(--glass) focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--violet)';
@@ -354,7 +354,7 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
                 { h: t.story.whyTitle, p: t.story.whyBody, link: null },
               ].map((r) => (
                 <div key={r.h} className="border-b border-(--line) py-6 first:pt-0">
-                  <h3 className="mb-2.5 font-[NeutralFace,Lexend,system-ui,sans-serif] text-[15px] uppercase tracking-[0.03em]">{r.h}</h3>
+                  <h3 className="mb-2.5 font-sans text-[15px] uppercase tracking-[0.03em]">{r.h}</h3>
                   <p className="text-(--soft)">{r.p}</p>
                   {r.link && (
                     <a className={readMore} href={r.link.href} target="_blank" rel="noopener noreferrer">{r.link.text}</a>
@@ -385,7 +385,7 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
                 {!hackOver && (
                   <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3.5 rounded-[10px] border border-(--line) bg-(--glass) p-3.5">
                     <div className="w-[60px] rounded-lg border border-(--line2) py-1.5 text-center leading-[1.1]">
-                      <b className="block font-[NeutralFace,Lexend,system-ui,sans-serif] text-[26px] font-light">{t.hackathon.day}</b>
+                      <b className="block font-sans text-[26px] font-light">{t.hackathon.day}</b>
                       <small className="text-[11px] uppercase tracking-[0.1em] text-(--muted)">{t.hackathon.month}</small>
                     </div>
                     <div className="flex flex-col gap-1.5">

@@ -24,7 +24,7 @@ const Title: FC<TitleProps> = ({ slice }) => {
           <PrismicRichText field={overtitle} />
         </div>
       )}
-      <div className="neutralFace text-xl md:text-2xl mb-6 md:mb-8">
+      <div className="section-title mb-8">
         <PrismicRichText field={title} />
       </div>
     </section>

@@ -6,7 +6,7 @@ import Link from "next/link";
 export type SupportUsProps = SliceComponentProps<Content.SupportUsSlice>;
 
 const SupportUs: FC<SupportUsProps> = ({ slice }) => {
-  const { body, buttontext } = slice.primary;
+  const { body } = slice.primary;
   
   return (
     <section
@@ -28,7 +28,7 @@ const SupportUs: FC<SupportUsProps> = ({ slice }) => {
               href="/contacts#contact-form"
               className="whitespace-nowrap px-8 py-3 border-2 border-white/50 rounded-lg text-white hover:bg-white/10 transition-all duration-300"
             >
-              <PrismicRichText field={buttontext} />
+              Of course
             </Link>
           </div>
         </div>

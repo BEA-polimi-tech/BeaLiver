@@ -66,11 +66,11 @@ const HpPeople: FC<HpPeopleProps> = ({ slice }) => {
       `}</style>
 
       <div className="">
-        <div className="text-center mb-10 md:mb-16 lg:mb-20 space-y-2">
+        <div className="text-center mb-8 space-y-2">
           <div className="text-gray-400 text-sm">
             <PrismicRichText field={slice.primary.above_title} />
           </div>
-          <div className="text-white text-xl md:text-2xl uppercase font-extralight">
+          <div className="text-white section-title uppercase">
             <PrismicRichText field={slice.primary.title} />
           </div>
         </div>
