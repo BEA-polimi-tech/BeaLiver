@@ -8,24 +8,24 @@ export type WelcomeProps = SliceComponentProps<Content.WelcomeSlice>;
 const Welcome: FC<WelcomeProps> = ({ slice }) => {
   return (
     <section className="homepage-hero text-white">
-      <div className="homepage-hero-content w-full text-center">
+      <div className="homepage-hero-content">
+        <div className="homepage-hero-copy">
+          <h1 className="hero-main-title uppercase">
+            Biomedical
+            <br />
+            Engineering
+            <br />
+            Association
+          </h1>
+          <div className="homepage-hero-subtitle uppercase tracking-[0.04em] text-white/95">
+            <PrismicRichText field={slice.primary.under_title} />
+          </div>
+        </div>
         <div className="homepage-logo-slot">
           <PrismicNextImage
             field={slice.primary.image}
             className="homepage-hero-logo object-contain mx-auto"
           />
-        </div>
-
-        <h1 className="hero-main-title uppercase">
-          Biomedical
-          <br />
-          Engineering
-          <br />
-          Association
-        </h1>
-
-        <div className="homepage-hero-subtitle uppercase tracking-[0.04em] text-white/95">
-          <PrismicRichText field={slice.primary.under_title} />
         </div>
       </div>
 
