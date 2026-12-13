@@ -44,14 +44,14 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
 
             <div className="w-full max-w-md space-y-6 md:space-y-10 mt-8 md:mt-12">
               {slice.primary.basemember.map((item, index) => (
-                <div key={index} className="flex items-center justify-center gap-4">
-                  <div className="shrink-0">
+                <div key={index} className="flex items-start gap-4 text-left">
+                  <div className="shrink-0 self-start pt-0.5">
                     <PrismicNextImage
                       field={item.icon}
                       className="w-6 h-6 object-contain"
                     />
                   </div>
-                  <div className="min-w-0 flex-1 text-center text-white/85 text-base md:text-lg font-light">
+                  <div className="min-w-0 flex-1 text-left text-white/85 text-base md:text-lg font-light">
                     <PrismicRichText field={item.description} />
                   </div>
                 </div>
@@ -87,14 +87,14 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
 
               <div className="mx-auto w-full max-w-md space-y-6 md:space-y-10">
                 {slice.primary.believer.map((item, index) => (
-                  <div key={index} className="flex items-center justify-center gap-4">
-                    <div className="shrink-0">
+                  <div key={index} className="flex items-start gap-4 text-left">
+                    <div className="shrink-0 self-start pt-0.5">
                       <PrismicNextImage
                         field={item.icon}
                         className="w-6 h-6 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:translate-x-1"
                       />
                     </div>
-                    <div className="min-w-0 flex-1 text-center text-white/85 text-base md:text-lg font-light">
+                    <div className="min-w-0 flex-1 text-left text-white/85 text-base md:text-lg font-light">
                       <PrismicRichText field={item.description} />
                     </div>
                   </div>
