@@ -16,7 +16,7 @@ const EventsIntroduction: FC<EventsIntroductionProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
       className="text-white"
     >
-      <h1 className="home-hero-title text-center pt-6 mb-8">Activities beyond research</h1>
+      <h1 className="section-title text-center pt-6 mb-8">Activities beyond research</h1>
       <div className="text-sm md:text-base mb-10 md:mb-12 lg:mb-16">
         <PrismicRichText field={events_description} />
       </div>

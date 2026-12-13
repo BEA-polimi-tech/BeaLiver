@@ -304,7 +304,7 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
 
           <div className="pt-7"><Link href={CONFIG.links.beaProjects} className={styles.back}>← ALL PROJECTS</Link></div>
           <section id="top" className="pt-[clamp(12px,2vw,24px)] pb-[clamp(40px,6vw,72px)] text-center">
-            <h1 className={`${display} bg-clip-text text-[clamp(52px,10vw,104px)] leading-[1.15] text-transparent`} style={gradientTitle}>BEAfrica</h1>
+            <h1 className={`${display} bg-clip-text text-[clamp(30px,6.25vw,60px)] leading-[1.1] text-transparent`} style={gradientTitle}>BEAfrica</h1>
             <p className={`${display} mx-auto mt-[18px] max-w-[760px] text-[clamp(17px,2vw,22px)] leading-[1.35]`}>{t.hero.sub}</p>
             <p className="mx-auto mt-4 max-w-[780px] text-[17px] text-(--muted)">
               {t.hero.lead1}

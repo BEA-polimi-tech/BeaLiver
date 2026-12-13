@@ -14,7 +14,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <div className={styles.layout}>
       <div className={styles.identity}>
         <div className={styles.image} role="img" aria-label="Project image unavailable">-</div>
-        <h1>{project.name}</h1><div className={styles.label}>Contact</div><p>{project.contact}</p>
+        <h1>{project.name}</h1>{slug === "meeva" && <a className={styles.externalLink} href="https://polispace.it/elementor-10766/" target="_blank" rel="noopener noreferrer">Visit the MEEVA website <span aria-hidden="true">↗</span></a>}<div className={styles.label}>Contact</div><p>{project.contact}</p>
       </div>
       <div className={styles.details} tabIndex={0} aria-label="Project details">
         <p className={styles.hint}>Scroll to explore ↓</p>

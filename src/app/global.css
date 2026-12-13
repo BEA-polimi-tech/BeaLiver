@@ -26,7 +26,7 @@ h1 {
 .home-hero-title,
 .home-hero-title :is(p, h1, h2, h3, h4, h5, h6) {
   font-family: "Segoe UI", sans-serif;
-  font-size: clamp(30px, 6.25vw, 64px);
+  font-size: clamp(30px, 6.25vw, 60px);
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.1;
@@ -52,4 +52,10 @@ html, body, body :where(*) { font-family: "Segoe UI", sans-serif !important; }
 .section-title :is(p,h1,h2,h3,h4,strong) { font-size: inherit; font-weight: 400 !important; line-height: inherit; text-transform: inherit; }
 
 /* The compact project index does not need a large footer below its grid. */
-@media (min-width: 701px) { body:has(main > [class*="projects_cover"]) .site-footer { margin-top: 12px; padding-top: 12px; padding-bottom: 12px; } }
+@media (min-width: 701px) {
+  body:has(#projects-overview) { display: flex; flex-direction: column; min-height: 100dvh; }
+  body:has(#projects-overview) > header { flex-shrink: 0; }
+  body:has(#projects-overview) .site-content { flex: 1; display: flex; flex-direction: column; }
+  body:has(#projects-overview) main { flex: 1; display: flex; flex-direction: column; }
+  body:has(#projects-overview) .site-footer { flex-shrink: 0; margin-top: 12px; padding-top: 12px; padding-bottom: 12px; }
+}

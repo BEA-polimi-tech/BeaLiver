@@ -29,7 +29,7 @@ export default async function RootLayout({
           className="pointer-events-none fixed inset-0 -z-10 bg-[#010017] bg-[url('/Images/background.png')] bg-cover bg-[center_top] bg-no-repeat"
         />
         <Header settings={settings} />
-        <div className="relative z-10 w-full mx-auto px-5 md:max-w-3xl md:px-6 lg:max-w-5xl lg:px-10 xl:max-w-[1200px] xl:px-12">
+        <div className="site-content relative z-10 w-full mx-auto px-5 md:max-w-3xl md:px-6 lg:max-w-5xl lg:px-10 xl:max-w-[1200px] xl:px-12">
           <main>{children}</main>
           <footer className="site-footer mt-16 border-t border-white/10 py-8 text-center text-sm text-gray-400">
             <p>Biomedical Engineering Association - PoliMI</p>
