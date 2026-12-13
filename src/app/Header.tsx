@@ -37,7 +37,7 @@ const Header: FC<HeaderProps> = ({ settings }) => {
     if (!href) return true;
     try {
       const url = new URL(href, "https://www.beapolimi.it");
-      return !((url.hostname === "www.beapolimi.it" || url.hostname === "beapolimi.it") && (url.pathname === "/" || url.pathname.replace(/\\/+$/, "") === "/home"));
+      return !((url.hostname === "www.beapolimi.it" || url.hostname === "beapolimi.it") && (url.pathname === "/" || url.pathname.replace(/\/+$/, "") === "/home"));
     } catch { return true; }
   });
   const ctaButton = settings.data.button;
