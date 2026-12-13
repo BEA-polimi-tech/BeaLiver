@@ -122,3 +122,9 @@ body:has(.homepage-hero) > header { flex-shrink: 0; }
   body:has(#project-detail-view) main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   body:has(#project-detail-view) .site-footer { display: none; }
 }
+
+/* Raise the complete homepage hero group while retaining its internal spacing. */
+@media (min-width: 769px) {
+  .homepage-hero { position: relative; top: -64px; }
+  body:has(.homepage-hero) > header { z-index: 50; }
+}
