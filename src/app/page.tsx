@@ -9,7 +9,26 @@ import Link from "next/link";
 export default async function Home() {
   const client = createClient();
   const home = await client.getByUID("page", "home");
-  const [heroSlice, ...remainingSlices] = home.data.slices;
+  const joinPage = await client.getByUID("page", "joinus").catch(() => null);
+  const qrSlice = joinPage?.data.slices.find((slice) =>
+    slice.slice_type === "become_a_member" && slice.variation === "withQr"
+  );
+  const homeSlices = home.data.slices.map((slice) => {
+    if (slice.slice_type !== "become_a_member" || slice.variation !== "default") return slice;
+    if (!qrSlice || qrSlice.slice_type !== "become_a_member" || qrSlice.variation !== "withQr") return slice;
+    if (!qrSlice.primary.memberqr.url || !qrSlice.primary.bealiverqr.url) return slice;
+    return {
+      ...qrSlice,
+      ...slice,
+      variation: qrSlice.variation,
+      primary: {
+        ...slice.primary,
+        memberqr: qrSlice.primary.memberqr,
+        bealiverqr: qrSlice.primary.bealiverqr,
+      },
+    };
+  });
+  const [heroSlice, ...remainingSlices] = homeSlices;
   const about = remainingSlices.find((slice) => slice.slice_type === "hp_about");
   const numbers = remainingSlices.filter((slice) => slice.slice_type === "hp_banda");
   const orderedSlices = remainingSlices.filter((slice) => slice.slice_type !== "hp_banda");
