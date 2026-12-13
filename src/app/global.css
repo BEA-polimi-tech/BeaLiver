@@ -102,9 +102,10 @@ body:has(.homepage-hero) > header { flex-shrink: 0; }
 .homepage-hero-copy { min-width: 0; text-align: left; }
 .homepage-logo-slot { width: 100%; display: flex; align-items: center; justify-content: center; }
 .homepage-hero-logo { width: 300px; height: auto; max-width: 100%; object-fit: contain; }
-.homepage-hero .hero-main-title { font-size: clamp(38px, 7.3vw, 96px); line-height: 1.1; text-align: left; }
+.homepage-hero .hero-main-title { font-size: clamp(38px, 7.3vw, 96px); line-height: 1; text-align: left; background: none; color: #fff; }
 .homepage-hero-subtitle, .homepage-hero-subtitle :is(p,h1,h2,h3,h4,h5,h6) { font-size: clamp(14px, 1.6vw, 24px); line-height: 1.2; }
-.homepage-hero-subtitle { margin-top: 16px; }
+.homepage-hero-subtitle { margin-top: 16px; color: #fff; font-weight: 400; line-height: 1; }
+.homepage-hero-subtitle span { font-weight: 400; }
 .homepage-scroll-cue { color: white; }
 @media (min-width: 769px) and (max-width: 1199px) {
   .homepage-hero .hero-main-title { font-size: clamp(38px, 6vw, 78px); }
@@ -133,7 +134,11 @@ body:has(.homepage-hero) > header { flex-shrink: 0; }
 @media (max-width: 1023px) { #become-a-member { scroll-margin-top: 90px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Raise the homepage composition on desktop without changing its internal gaps. */
+/* Preserve the raised desktop composition while reclaiming the unused layout space. */
 @media (min-width: 769px) {
-  .homepage-hero { position: relative; top: -128px; }
+  .homepage-hero { position: relative; top: -128px; margin-bottom: -96px; }
+  .homepage-scroll-cue { position: relative; top: 64px; }
+}
+@media (max-width: 768px) {
+  .homepage-hero { min-height: auto; gap: 64px; padding-bottom: 16px; }
 }
