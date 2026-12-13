@@ -45,7 +45,7 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
             <div className="w-full max-w-md space-y-6 md:space-y-10 mt-8 md:mt-12">
               {slice.primary.basemember.map((item, index) => (
                 <div key={index} className="flex items-start gap-4 text-left">
-                  <div className="shrink-0 self-start pt-0.5">
+                  <div className="shrink-0 self-start pt-[6px]">
                     <PrismicNextImage
                       field={item.icon}
                       className="w-6 h-6 object-contain"
@@ -88,7 +88,7 @@ const BecomeAMember: FC<BecomeAMemberProps> = ({ slice }) => {
               <div className="mx-auto w-full max-w-md space-y-6 md:space-y-10">
                 {slice.primary.believer.map((item, index) => (
                   <div key={index} className="flex items-start gap-4 text-left">
-                    <div className="shrink-0 self-start pt-0.5">
+                    <div className="shrink-0 self-start pt-[6px]">
                       <PrismicNextImage
                         field={item.icon}
                         className="w-6 h-6 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:translate-x-1"
