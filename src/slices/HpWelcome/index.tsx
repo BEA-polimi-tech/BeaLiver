@@ -7,12 +7,12 @@ export type WelcomeProps = SliceComponentProps<Content.WelcomeSlice>;
 
 const Welcome: FC<WelcomeProps> = ({ slice }) => {
   return (
-    <section className="min-h-[calc(100dvh-110px)] flex flex-col items-center justify-between pt-2 md:pt-3 lg:pt-4 pb-6 text-white">
+    <section className="homepage-hero flex flex-col items-center justify-between pt-1 pb-3 text-white">
       <div className="flex-1 flex flex-col items-center justify-start w-full text-center">
-        <div className="mb-3 md:mb-4">
+        <div className="mb-1">
           <PrismicNextImage
             field={slice.primary.image}
-            className="w-[145px] md:w-[180px] lg:w-[200px] h-auto object-contain mx-auto"
+            className="homepage-hero-logo object-contain mx-auto"
           />
         </div>
 
@@ -24,18 +24,18 @@ const Welcome: FC<WelcomeProps> = ({ slice }) => {
           Association
         </h1>
 
-        <div className="mt-5 md:mt-6 text-[16px] md:text-[18px] uppercase tracking-[0.04em] text-white/95">
+        <div className="homepage-hero-subtitle mt-2 uppercase tracking-[0.04em] text-white/95">
           <PrismicRichText field={slice.primary.under_title} />
         </div>
       </div>
 
       <a
         href="#home-who-we-are"
-        className="group mt-6 inline-flex flex-col items-center text-white transition-opacity duration-300 hover:opacity-80 focus:outline-none"
+        className="group mt-3 shrink-0 inline-flex flex-col items-center text-white transition-opacity duration-300 hover:opacity-80 focus-visible:outline focus-visible:outline-white"
         aria-label="Find out more"
       >
-        <div className="text-[14px] md:text-[15px] uppercase tracking-[0.04em]">
-          <PrismicRichText field={slice.primary.find_out_more} />
+        <div className="text-[16px] uppercase tracking-[0.04em]">
+          Find out more
         </div>
 
         <div className="mt-2 transition-transform duration-300 group-hover:translate-y-1">

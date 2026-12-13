@@ -19,7 +19,7 @@
 /* Compact overview: keep all ten links above the fold on desktop. */
 .cover { min-height: 0; justify-content: flex-start; padding: 20px 0 16px; }
 .hero { margin: 0; }
-.hero h1 { font-size: clamp(30px, 6.25vw, 64px); font-weight: 500; line-height: 1.1; }
+.hero h1 { font-size: clamp(36px, 9.375vw, 96px); font-weight: 400; line-height: 1.1; }
 .hero p { margin: 12px auto 0; }
 .grid { padding-top: 24px; grid-auto-rows: 1fr; }
 .card { min-height: clamp(86px, 15dvh, 156px); padding: clamp(12px, 1.7vw, 22px); }
