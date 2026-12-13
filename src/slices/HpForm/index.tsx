@@ -47,7 +47,7 @@ const HpForm: FC<HpFormProps> = ({ slice }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 items-start">
           {/* COLONNA SINISTRA: FORM (Con bordo bianco esterno) */}
-          <div className="w-full border-[1px] border-white p-8 md:p-10">
+          <div id="contact-form" className="scroll-mt-28 w-full border-[1px] border-white p-8 md:p-10">
             <div className="text-white text-xl font-light mb-6 uppercase tracking-wide">
               <PrismicRichText field={slice.primary.form_title} />
             </div>

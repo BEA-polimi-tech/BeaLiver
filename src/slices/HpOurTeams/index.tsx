@@ -9,9 +9,6 @@ const HpJoinUs: FC<HpJoinUsProps> = ({ slice }) => {
   return (
     <section className="py-12 md:py-16 lg:py-20 w-full">
       <div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-4">
-        <div className="text-gray-400 text-sm">
-          <PrismicRichText field={slice.primary.abovetitle} />
-        </div>
         <div className="text-white text-xl md:text-2xl font-light uppercase tracking-wide">
           <PrismicRichText field={slice.primary.title} />
         </div>

@@ -17,14 +17,14 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   const paragraph = (value: string) => [{ type: "paragraph" as const, text: value || "-", spans: [] }];
   const descriptions: Record<string, string> = {
-    "beafrica": "BEAfrica connects biomedical engineering with international cooperation, creating opportunities for Politecnico students to address real clinical needs through training, hackathons and hands-on projects. In collaboration with Medici con l’Africa CUAMM, the initiative aims to create a structured pathway towards theses and internships in Africa.",
+    "beafrica": "BEAfrica connects biomedical engineering and international cooperation through training, hackathons and projects addressing clinical needs, with CUAMM and a pathway towards theses and internships in Africa.",
     "leg-aid-exoskeleton": "Students combine mechanics, electronics and control to build a hip-assist exoskeleton based on the open-source OpenExo platform.",
     "bea-band": "A student team is developing a wearable that brings together physiological and motion sensors, with a focus on compact design and local data processing.",
     "3d-printing-course": "Our beginner and advanced courses cover the 3D printing workflow, from CAD modelling to FDM fabrication, with hands-on experience in materials, slicing and prototyping.",
     "fes-bike": "-",
     "meeva": "Students design and integrate a wearable system of biomedical sensors to monitor astronauts’ health during extra-vehicular activities in the Asclepios analog lunar mission, in collaboration with PoliSpace.",
     "python-course": "Students learn Python programming and develop their own programs and AI models through hands-on projects, exploring Machine Learning, Neural Networks and AI-assisted coding.",
-    "bci-course": "Students explore how neurotechnology can enable hands-free interaction and biofeedback by developing proof-of-concept BCI systems. Current directions include an SSVEP robotic arm simulator, EEG-guided digestive biofeedback, and eye-tracking computer control.",
+    "bci-course": "Students develop BCI prototypes for hands-free interaction and biofeedback, including an SSVEP robotic arm simulator, EEG-guided digestive biofeedback and eye-tracking control.",
     "invox": "Students combine biosignal processing, embedded electronics, and machine learning to build a wearable silent speech interface that decodes unvoiced speech from facial muscle activity and movement data.",
     "bea-polimi-innovators": "Students bridge biomedical engineering, clinical needs, and entrepreneurship through MedTech meetups, hospital collaborations, and innovation challenges, supported by the Polimi Innovators ecosystem.",
   };
@@ -73,7 +73,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   const courseDetails = (
     <>
       <div><div className="text-gray-400 text-xs mb-2">Competences:</div>
-        <div className="text-gray-300 text-sm font-light"><p>Required: No previous 3D printing experience for the beginner course; basic CAD and 3D printing knowledge for the advanced course.</p><p>Acquired: Design for additive manufacturing, material selection, slicing and print preparation, printer operation, troubleshooting and prototyping.</p></div>
+        <div className="text-gray-300 text-sm font-light"><p>Required: None for beginners; basic CAD and 3D printing for advanced students.</p><p>Acquired: Additive manufacturing design, materials, slicing, printing, troubleshooting and prototyping.</p></div>
       </div>
       <div><div className="text-gray-400 text-xs mb-5">Technology:</div>
         <div className="grid grid-cols-4 w-full max-w-[384px] gap-y-5 text-white text-xs">
@@ -248,7 +248,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
       </div>
     </>
   );
-  const projectCardClass = "group relative block rounded-2xl border border-white/15 bg-white/[0.065] p-4 pr-12 backdrop-blur-md transition-colors duration-200 hover:border-white/40 hover:bg-white/[0.10] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:p-5 md:pr-14 lg:p-6 lg:pr-16";
+  const projectCardClass = "group relative block rounded-2xl border border-white/15 bg-white/[0.065] p-4 pr-12 backdrop-blur-md transition-colors duration-200 hover:border-white/40 hover:bg-white/[0.10] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:p-5 md:pr-14 lg:p-6 lg:pr-16 h-[620px] sm:h-[650px] md:h-[600px] lg:h-auto lg:aspect-[2.05/1]";
   const projectArrow = (
     <span className="pointer-events-none absolute right-4 top-4 flex h-7 w-7 items-center justify-center text-white/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white md:right-5 md:top-5 lg:right-6 lg:top-6" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M5 19 19 5M5 5h14v14" /></svg>
@@ -320,16 +320,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
         <div className="mx-auto">
           {/* Header Sezione */}
           <div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2">
-            {slice.primary.abovetitle && (
-              <div className="text-gray-400 text-sm">
-                <PrismicRichText field={slice.primary.abovetitle} />
-              </div>
-            )}
-            {slice.primary.title && (
-              <div className="text-white text-xl md:text-2xl font-light neutralFace">
-                <PrismicRichText field={slice.primary.title} />
-              </div>
-            )}
+            <h2 className="text-white text-xl md:text-2xl font-light neutralFace">Discover our projects</h2>
           </div>
 
           {/* Carosello Card */}
@@ -339,14 +330,14 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
               <div className="block md:hidden">
                 <Link href={`/projects/${projects[currentIndex].slug}`} className={projectCardClass} aria-label={`View ${asText(currentCard.title)} project`}>
                   {projectArrow}
-                  <div className="flex flex-col gap-4">
-                  <div className="w-full relative aspect-4/3 rounded-lg overflow-hidden shadow-2xl">
+                  <div className="flex h-full flex-col gap-4">
+                  <div className="w-full relative h-[180px] sm:h-[240px] shrink-0 rounded-lg overflow-hidden shadow-2xl">
                     {currentCard.image?.url && projects[currentIndex].slug !== "beafrica" && projects[currentIndex].slug !== "invox" && (projects[currentIndex].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={currentCard.image}
                       className="object-cover w-full h-full"
                       imgixParams={{ fit: "crop" }}
                       priority /> : illustrativeImage(projects[currentIndex].slug, projects[currentIndex].name)}
                   </div>
-                  <div className="space-y-3">
+                  <div className="min-h-0 flex-1 space-y-3 overflow-y-auto">
                     <div>
                       <div className="text-gray-400 text-xs mb-1">
                         {asText(currentCard.category).trim() ? <PrismicRichText field={currentCard.category} /> : "-"}
@@ -376,13 +367,13 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                   return (
                     <Link key={offset} href={`/projects/${projects[(currentIndex + offset) % projects.length].slug}`} className={projectCardClass} aria-label={`View ${asText(card.title)} project`}>
                       {projectArrow}
-                      <div className="w-full aspect-video rounded-lg overflow-hidden bg-gray-800 shadow-xl">
+                      <div className="w-full h-[180px] shrink-0 rounded-lg overflow-hidden bg-gray-800 shadow-xl">
                         {card.image?.url && projects[(currentIndex + offset) % projects.length].slug !== "beafrica" && projects[(currentIndex + offset) % projects.length].slug !== "invox" && (projects[(currentIndex + offset) % projects.length].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={card.image}
                           className="object-cover w-full h-full"
                           imgixParams={{ fit: "crop" }}
                           priority={offset === 0} /> : illustrativeImage(projects[(currentIndex + offset) % projects.length].slug, projects[(currentIndex + offset) % projects.length].name)}
                       </div>
-                      <div className="mt-4 space-y-2">
+                      <div className="mt-4 max-h-[350px] space-y-2 overflow-y-auto">
                         <div className="text-gray-400 text-xs">
                           {asText(card.category).trim() ? <PrismicRichText field={card.category} /> : "-"}
                         </div>
@@ -408,9 +399,9 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
               <div className="hidden lg:block">
                 <Link href={`/projects/${projects[currentIndex].slug}`} className={projectCardClass} aria-label={`View ${asText(currentCard.title)} project`}>
                   {projectArrow}
-                  <div className="grid grid-cols-2 gap-10 items-start">
+                  <div className="grid h-full min-h-0 grid-cols-2 gap-10 items-start">
                   {/* Sinistra: Immagine */}
-                  <div className="w-full min-w-0 relative aspect-square rounded-lg overflow-hidden shadow-2xl">
+                  <div className="w-full h-full min-h-0 min-w-0 relative rounded-lg overflow-hidden shadow-2xl">
                     {currentCard.image?.url && projects[currentIndex].slug !== "beafrica" && projects[currentIndex].slug !== "invox" && (projects[currentIndex].slug !== "bci-course" || bciImageUnavailable) ? <PrismicNextImage field={currentCard.image}
                       className="object-cover w-full h-full"
                       imgixParams={{ fit: "crop" }}
@@ -418,7 +409,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                   </div>
 
                   {/* Destra: Contenuto Testuale */}
-                  <div className="w-full min-w-0 flex flex-col justify-center text-left space-y-8">
+                  <div className="w-full h-full min-h-0 min-w-0 flex flex-col text-left space-y-4 overflow-y-auto">
                     <div>
                       <div className="text-gray-400 text-xs mb-2">
                         {asText(currentCard.category).trim() ? <PrismicRichText field={currentCard.category} /> : "-"}

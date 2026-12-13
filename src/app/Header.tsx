@@ -32,7 +32,14 @@ const Header: FC<HeaderProps> = ({ settings }) => {
     const current = (pathname || "/").replace(/\/+$/, "") || "/";
     return path === "/" ? current === "/" : current === path || current.startsWith(`${path}/`);
   };
-  const navigationLinks = settings.data.links || [];
+  const navigationLinks = (settings.data.links || []).filter((item) => {
+    const href = asLink(item.link);
+    if (!href) return true;
+    try {
+      const url = new URL(href, "https://www.beapolimi.it");
+      return !((url.hostname === "www.beapolimi.it" || url.hostname === "beapolimi.it") && (url.pathname === "/" || url.pathname.replace(/\\/+$/, "") === "/home"));
+    } catch { return true; }
+  });
   const ctaButton = settings.data.button;
   const logo = settings.data.logo;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

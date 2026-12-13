@@ -1,12 +1,12 @@
 import { FC } from "react";
 import { Content } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
-import { PrismicNextLink } from "@prismicio/next";
+import Link from "next/link";
 
 export type SupportUsProps = SliceComponentProps<Content.SupportUsSlice>;
 
 const SupportUs: FC<SupportUsProps> = ({ slice }) => {
-  const { body, buttontext, link } = slice.primary;
+  const { body, buttontext } = slice.primary;
   
   return (
     <section
@@ -24,12 +24,12 @@ const SupportUs: FC<SupportUsProps> = ({ slice }) => {
             </div>
 
             {/* Bottone */}
-            <PrismicNextLink
-              field={link}
+            <Link
+              href="/contacts#contact-form"
               className="whitespace-nowrap px-8 py-3 border-2 border-white/50 rounded-lg text-white hover:bg-white/10 transition-all duration-300"
             >
               <PrismicRichText field={buttontext} />
-            </PrismicNextLink>
+            </Link>
           </div>
         </div>
       </div>
