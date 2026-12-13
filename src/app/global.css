@@ -69,7 +69,7 @@ body, body * { font-weight: 400 !important; }
 @media (min-width: 1024px) { #homepage-hero-title, #homepage-hero-title * { font-size: 64px !important; } }
 .hero-main-title {
   font-family: "Segoe UI", sans-serif;
-  font-size: 64px;
+  font-size: 96px;
   font-weight: 400 !important;
   line-height: 0.95;
   letter-spacing: 0;
