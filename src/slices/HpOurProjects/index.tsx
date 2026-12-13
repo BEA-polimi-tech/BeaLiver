@@ -23,7 +23,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
     "fes-bike": "-",
     "meeva": "Students design and integrate a wearable system of biomedical sensors to monitor astronauts’ health during extra-vehicular activities in the Asclepios analog lunar mission, in collaboration with PoliSpace.",
     "python-course": "Students learn Python programming and develop their own programs and AI models through hands-on projects, exploring Machine Learning, Neural Networks and AI-assisted coding.",
-    "bci-course": "A proposed practical introduction to brain–computer interfaces, exploring motor imagery and the acquisition and processing of brain-signal data.",
+    "bci-course": "Students explore how neurotechnology can enable hands-free interaction and biofeedback by developing proof-of-concept BCI systems. Current directions include an SSVEP robotic arm simulator, EEG-guided digestive biofeedback, and eye-tracking computer control.",
     "invox": "Students combine biosignal processing, embedded electronics, and machine learning to build a wearable silent speech interface that decodes unvoiced speech from facial muscle activity and movement data.",
     "bea-polimi-innovators": "Students bridge biomedical engineering, clinical needs, and entrepreneurship through MedTech meetups, hospital collaborations, and innovation challenges, supported by the Polimi Innovators ecosystem.",
   };
@@ -59,11 +59,11 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   );
   const carouselCards = projects.map((project) => {
     const existing = cards.find((card) => normalise(asText(card.title)) === normalise(project.name) || (project.slug === "3d-printing-course" && normalise(asText(card.title)) === "3dprintingcourse20"));
-    if (existing) return { ...existing, category: project.slug === "bea-polimi-innovators" ? paragraph("All Levels") : project.slug === "3d-printing-course" ? paragraph("Beginner & Advanced Levels") : project.slug === "python-course" ? paragraph("Beginner Level") : existing.category, title: project.slug === "3d-printing-course" ? paragraph("3D Printing Courses") : existing.title, description: paragraph(descriptions[project.slug] || "-") } as (typeof cards)[number];
+    if (existing) return { ...existing, category: project.slug === "bea-polimi-innovators" ? paragraph("All Levels") : project.slug === "3d-printing-course" ? paragraph("Beginner & Advanced Levels") : project.slug === "python-course" ? paragraph("Beginner Level") : project.slug === "bci-course" ? paragraph("Medium–High Level") : existing.category, title: project.slug === "3d-printing-course" ? paragraph("3D Printing Courses") : project.slug === "bci-course" ? paragraph("Brain-Computer Interfaces") : existing.title, description: paragraph(descriptions[project.slug] || "-") } as (typeof cards)[number];
     return {
       image: {},
-      category: paragraph(project.slug === "bea-polimi-innovators" ? "All Levels" : project.slug === "3d-printing-course" ? "Beginner & Advanced Levels" : project.slug === "python-course" ? "Beginner Level" : project.type),
-      title: paragraph(project.name),
+      category: paragraph(project.slug === "bea-polimi-innovators" ? "All Levels" : project.slug === "3d-printing-course" ? "Beginner & Advanced Levels" : project.slug === "python-course" ? "Beginner Level" : project.slug === "bci-course" ? "Medium–High Level" : project.type),
+      title: paragraph(project.slug === "bci-course" ? "Brain-Computer Interfaces" : project.name),
       description: paragraph(descriptions[project.slug] || "-"),
       competenze: paragraph("-"),
       tecnologyimg: {},
@@ -181,6 +181,40 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
               <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 5l-4 14M19 1v4m-2-2h4"/>
             </svg>
             <span>AI Coding Assistants</span>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+  const bciDetails = (
+    <>
+      <div>
+        <div className="text-gray-400 text-xs mb-2">Competences:</div>
+        <div className="text-gray-300 text-sm font-light">
+          <p>Required: basic Python, physiology, electronics, and data analysis.</p>
+          <p>Acquired: EEG processing, eye tracking, biofeedback, simulation, and BCI design.</p>
+        </div>
+      </div>
+      <div>
+        <div className="text-gray-400 text-xs mb-5">Technology:</div>
+        <div className="grid grid-cols-4 w-full max-w-[384px] gap-y-5 text-white text-xs">
+          <div className="flex flex-col items-center gap-1 text-center">
+            <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="EEG / EPOC X">
+              <path d="M2 17a10 10 0 0 1 20 0M3 16c5-5 13-5 18 0M7 8l2 5m8-5-2 5M12 7v5"/>
+              <circle cx="2.5" cy="17" r="1.5" fill="currentColor"/><circle cx="21.5" cy="17" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/>
+            </svg>
+            <span>EEG / EPOC X</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://cdn.simpleicons.org/python/ffffff" className="h-10 w-10 object-contain" alt="Python" />
+            <span>Python</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-center">
+            <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Computer Vision / Simulation">
+              <rect x="2" y="3" width="20" height="14" rx="1.5"/><path d="M12 17v4M8 21h8M12 5v2m0 6v2M7 10h2m6 0h2"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Computer Vision / Simulation</span>
           </div>
         </div>
       </div>
@@ -320,6 +354,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                     {projects[currentIndex].slug === "meeva" && meevaDetails}
                     {projects[currentIndex].slug === "invox" && invoxDetails}
                     {projects[currentIndex].slug === "python-course" && pythonDetails}
+                    {projects[currentIndex].slug === "bci-course" && bciDetails}
                   </div>
                 </div>
               </div>
@@ -351,6 +386,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                         {projects[(currentIndex + offset) % projects.length].slug === "meeva" && meevaDetails}
                         {projects[(currentIndex + offset) % projects.length].slug === "invox" && invoxDetails}
                         {projects[(currentIndex + offset) % projects.length].slug === "python-course" && pythonDetails}
+                        {projects[(currentIndex + offset) % projects.length].slug === "bci-course" && bciDetails}
                       </div>
                     </article>
                   );
@@ -382,7 +418,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
                       {asText(currentCard.description).trim() ? <PrismicRichText field={currentCard.description} /> : "-"}
                     </div>
 
-                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "meeva" ? meevaDetails : projects[currentIndex].slug === "invox" ? invoxDetails : projects[currentIndex].slug === "python-course" ? pythonDetails : projects[currentIndex].slug === "beafrica" ? null : (
+                    {projects[currentIndex].slug === "3d-printing-course" ? courseDetails : projects[currentIndex].slug === "bea-polimi-innovators" ? pieDetails : projects[currentIndex].slug === "meeva" ? meevaDetails : projects[currentIndex].slug === "invox" ? invoxDetails : projects[currentIndex].slug === "python-course" ? pythonDetails : projects[currentIndex].slug === "bci-course" ? bciDetails : projects[currentIndex].slug === "beafrica" ? null : (
                       <>
                     <div>
                       <div className="text-gray-400 text-xs mb-2">
