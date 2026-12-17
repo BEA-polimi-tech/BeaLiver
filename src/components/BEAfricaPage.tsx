@@ -32,6 +32,8 @@ const CONFIG = {
     page: 'https://www.polimi.it/formazione/passion-in-action/dettaglio/correre-con-l39africa-cooperazione-sanitaria-con-cuamm',
     enrolUntil: '2027-01-27T12:00:00+01:00',
   },
+  /** Photo of the CUAMM hackathon, in public/Images of the site. */
+  hackathonPhoto: '/Images/hackathon-cuamm-2026.jpg',
   links: {
     correreConLAfrica: 'https://mediciconlafrica.org/correre-con-lafrica/',
     safer: 'https://www.techres.polimi.it/?p=2173',
@@ -105,6 +107,8 @@ const EN = {
     title: 'Hackathon on frugal innovation in research, with CUAMM',
     status: 'Past event',
     body: 'Monday 14 December 2026 · Humanitas University, Pieve Emanuele · with real CUAMM data, for medicine, MedTech and engineering students. The next hackathon is part of the Passion in Action.',
+    photoAlt: 'Group photo of the students and organisers at the CUAMM hackathon, Humanitas University, 14 December 2026',
+    toggle: 'Show or hide the details and the photo',
   },
   build: {
     status: 'In preparation',
@@ -209,6 +213,8 @@ const IT: Copy = {
     title: "Hackathon sull'innovazione frugale nella ricerca, con il CUAMM",
     status: 'Evento passato',
     body: 'Lunedì 14 dicembre 2026 · Humanitas University, Pieve Emanuele · con dati reali del CUAMM, per studenti di medicina, MedTech e ingegneria. Il prossimo hackathon è dentro il Passion in Action.',
+    photoAlt: "Foto di gruppo di studenti e organizzatori all'hackathon CUAMM, Humanitas University, 14 dicembre 2026",
+    toggle: 'Mostra o nascondi dettagli e foto',
   },
   build: {
     status: 'In preparazione',
@@ -420,17 +426,23 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
                   <a className="text-(--ink)" href={CONFIG.links.correreConLAfrica} target="_blank" rel="noopener noreferrer"><i>{t.learn.p1link}</i></a>
                   {t.learn.p1b}
                 </p>
-                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3.5 rounded-[10px] border border-(--line) bg-(--glass) p-3.5">
-                  <div className="w-[60px] rounded-lg border border-(--line2) py-1.5 text-center leading-[1.1] opacity-70">
-                    <b className="block font-sans text-[26px] font-light">{t.hackathon.day}</b>
-                    <small className="text-[11px] uppercase tracking-[0.1em] text-(--muted)">{t.hackathon.month}</small>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-[11px] uppercase tracking-[0.1em] text-(--muted)">{t.hackathon.status}</span>
-                    <h4 className="text-[15px] font-semibold">{t.hackathon.title}</h4>
+                <details className="group rounded-[10px] border border-(--line) bg-(--glass) transition-colors hover:border-(--line2)">
+                  <summary aria-label={t.hackathon.toggle} className="grid cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 p-3.5 [&::-webkit-details-marker]:hidden">
+                    <div className="w-[60px] rounded-lg border border-(--line2) py-1.5 text-center leading-[1.1] opacity-70">
+                      <b className="block font-sans text-[26px] font-light">{t.hackathon.day}</b>
+                      <small className="text-[11px] uppercase tracking-[0.1em] text-(--muted)">{t.hackathon.month}</small>
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-[11px] uppercase tracking-[0.1em] text-(--muted)">{t.hackathon.status}</span>
+                      <h4 className="text-[15px] font-semibold">{t.hackathon.title}</h4>
+                    </div>
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-(--soft) transition-transform group-open:rotate-180"><path d="M6 9l6 6 6-6" /></svg>
+                  </summary>
+                  <div className="flex flex-col gap-3 px-3.5 pb-3.5">
                     <p className="text-sm text-(--muted)">{t.hackathon.body}</p>
+                    <img src={CONFIG.hackathonPhoto} alt={t.hackathon.photoAlt} loading="lazy" className="block w-full rounded-lg border border-(--line)" />
                   </div>
-                </div>
+                </details>
                 <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2.5">
                   <InterestButton msg={t.formMsg}>{t.learn.cta}</InterestButton>
                 </div>
