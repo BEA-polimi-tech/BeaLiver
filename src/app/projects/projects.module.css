@@ -78,3 +78,8 @@
 .galleryDots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
 .galleryDot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #ffffff66; cursor: pointer; transition: background .2s, width .2s; }
 .galleryDotActive { width: 18px; background: #fff; }
+
+/* Optional link under a project section, e.g. an interest form. */
+.sectionLink { display: inline-flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 16px; color: white; text-decoration: underline; text-underline-offset: 4px; }
+.sectionLink:hover { opacity: .75; }
+.sectionLink:focus-visible { outline: 2px solid white; outline-offset: 4px; }
