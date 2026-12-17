@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
       <div id="project-details-pane" className={styles.details} tabIndex={0} aria-label="Project details">
         <p className={styles.hint}>Scroll to explore ↓</p>
-        {project.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}
+        {(project.sections as { heading: string; body: string; link?: { label: string; url: string } }[]).map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p>{section.link && <a className={styles.sectionLink} href={section.link.url} target="_blank" rel="noopener noreferrer">{section.link.label} <span aria-hidden="true">↗</span></a>}</section>)}
       </div>
     </div>
   </div>;

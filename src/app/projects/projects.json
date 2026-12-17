@@ -461,7 +461,7 @@
     "sections": [
       {
         "heading": "Overview",
-        "body": "Bringing international cooperation closer through training, projects on real clinical needs, and future theses in Africa."
+        "body": "Bringing international cooperation closer through training, projects on real clinical needs, and future theses and internships in Africa."
       },
       {
         "heading": "The challenge",
@@ -489,7 +489,11 @@
       },
       {
         "heading": "Resources and collaboration",
-        "body": "We are looking for students who want to get involved and for professors and partners who want to support theses in Africa. Interest form is on the BEAfrica website."
+        "body": "We are looking for students who want to get involved and for professors and partners who want to support theses in Africa.",
+        "link": {
+          "label": "Open the interest form",
+          "url": "https://beaproposals.notion.site/42e6b9919375808da0effa12a1a26a8a"
+        }
       }
     ],
     "images": [
