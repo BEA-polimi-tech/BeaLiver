@@ -22,7 +22,7 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
     "leg-aid-exoskeleton": "Students combine mechanics, electronics and control to build a hip-assist exoskeleton based on the open-source OpenExo platform.",
     "bea-band": "A student team is developing a wearable that brings together physiological and motion sensors, with a focus on compact design and local data processing.",
     "3d-printing-course": "Our beginner and advanced courses cover the 3D printing workflow, from CAD modelling to FDM fabrication, with hands-on experience in materials, slicing and prototyping.",
-    "fes-bike": "-",
+    "fes-bike": "Students develop a bike that people with spinal cord injuries can pedal through electrical stimulation of their leg muscles, and train with riders for the FES Bike Race at Cybathlon.",
     "meeva": "Students design and integrate a wearable system of biomedical sensors to monitor astronauts’ health during extra-vehicular activities in the Asclepios analog lunar mission, in collaboration with PoliSpace.",
     "python-course": "Students learn Python programming and develop their own programs and AI models through hands-on projects, exploring Machine Learning, Neural Networks and AI-assisted coding.",
     "bci-course": "Students develop BCI prototypes for hands-free interaction and biofeedback, including an SSVEP robotic arm simulator, EEG-guided digestive biofeedback and eye-tracking control.",
@@ -45,16 +45,16 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   const illustrativeImage = (slug: string, name: string) => slug === "bci-course" && !bciImageUnavailable ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src="/Images/bci-course.png" alt="BCI Course EEG headset demonstration" className="w-full h-full object-cover" onError={() => setBciImageUnavailable(true)} />
-  ) : slug === "invox" ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src="/Images/INVOX.jpeg" alt="InVox project" className="w-full h-full object-cover" />
   ) : slug === "beafrica" ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src="/Images/beafrica.jpeg" alt="BEAfrica" className="w-full h-full object-cover" />
-  ) : projectImages(slug)[0] && !projectImages(slug)[0].credit ? (
-    // Real project photo from projects.json, used instead of the temporary illustration.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={projectImages(slug)[0].src} alt={projectImages(slug)[0].alt} className="w-full h-full object-cover" />
+  ) : projectImages(slug)[0] ? (
+    // Cover image from projects.json, the same one used on the project pages.
+    <div className="relative w-full h-full">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={projectImages(slug)[0].src} alt={projectImages(slug)[0].alt} className="w-full h-full object-cover" />
+      {projectImages(slug)[0].credit && <span className="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded">{projectImages(slug)[0].credit}</span>}
+    </div>
   ) : (
     <div className="relative w-full h-full">
       {/* Temporary third-party illustration. */}

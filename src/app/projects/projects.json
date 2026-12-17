@@ -143,7 +143,7 @@
       },
       {
         "heading": "Team and partners",
-        "body": "An earlier course plan describes BEA, NINE and independent Politecnico di Milano students. Current organisers: -"
+        "body": "An earlier course plan describes BEA, NINE and independent Politecnico di Milano students. Current organisers: BEA, in collaboration with NINE."
       },
       {
         "heading": "Resources and collaboration",
@@ -152,8 +152,8 @@
     ],
     "images": [
       {
-        "src": "https://images.unsplash.com/photo-1705475025559-ad8efdedc74f?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Illustrative image of an FDM 3D printer",
+        "src": "https://images.unsplash.com/photo-1563520239648-a24e51d4b570?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Illustrative image of a 3D printer and printed parts next to a laptop",
         "credit": "Illustrative image · Unsplash"
       }
     ]
@@ -166,15 +166,15 @@
     "sections": [
       {
         "heading": "Overview",
-        "body": "-"
+        "body": "The Polimi FES Bike team develops a bike that people with paralysed legs can pedal through functional electrical stimulation (FES) of their own leg muscles."
       },
       {
         "heading": "The challenge",
-        "body": "-"
+        "body": "Stimulate the leg muscles in the right sequence so that a rider with a spinal cord injury can pedal smoothly and safely, while managing muscle fatigue."
       },
       {
         "heading": "Our approach",
-        "body": "-"
+        "body": "The team is organised into training, software, hardware and communication groups, working on the trike and its electronics, a phone app and a training plan for the riders."
       },
       {
         "heading": "Current stage and progress",
@@ -182,25 +182,25 @@
       },
       {
         "heading": "Roadmap",
-        "body": "-"
+        "body": "Short-term goals include a training plan and manual and the switch to a phone app. In the longer run, the team aims to set record times on the Cybathlon platform and to compete at Cybathlon."
       },
       {
         "heading": "Expected outcomes and impact",
-        "body": "-"
+        "body": "A working FES bike, trained riders and a team ready for the FES Bike Race at Cybathlon, the international competition for assistive technologies founded at ETH Zurich."
       },
       {
         "heading": "Team and partners",
-        "body": "-"
+        "body": "A multidisciplinary student team from biomedical, mechanical, aerospace and sport engineering, working with BEA."
       },
       {
         "heading": "Resources and collaboration",
-        "body": "-"
+        "body": "The team is looking for riders to train with and for sponsors to support the project."
       }
     ],
     "images": [
       {
-        "src": "https://images.unsplash.com/photo-1521824233774-822f829b2fcf?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Illustrative image of a bicycle wheel",
+        "src": "https://images.unsplash.com/photo-1637714102098-6514a99eefd3?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Illustrative image of a recumbent exercise bike",
         "credit": "Illustrative image · Unsplash"
       }
     ]
@@ -213,15 +213,15 @@
     "sections": [
       {
         "heading": "Overview",
-        "body": "-"
+        "body": "MEEVA (Medical Equipment for ExtraVehicular Activities) is a PoliSpace project, in collaboration with BEA, developing a smart undervest for analog astronauts during simulated spacewalks."
       },
       {
         "heading": "The challenge",
-        "body": "-"
+        "body": "Measure the stress astronauts experience during extra-vehicular activities and make spacewalks safer and more comfortable."
       },
       {
         "heading": "Our approach",
-        "body": "-"
+        "body": "The undervest integrates sensors for heart rate and for skin and core temperature, together with a temperature control system. Onboard microcontrollers estimate the astronaut’s stress level in real time and share it with Mission Control."
       },
       {
         "heading": "Current stage and progress",
@@ -229,19 +229,19 @@
       },
       {
         "heading": "Roadmap",
-        "body": "-"
+        "body": "The system is designed to be tested during the Asclepios IV analog mission, where the stress estimates are compared with questionnaires completed after each mission."
       },
       {
         "heading": "Expected outcomes and impact",
-        "body": "-"
+        "body": "A wearable system validated in an analog mission and a better understanding of how stress can be measured during spacewalks. The project was presented at the International Astronautical Congress in 2023."
       },
       {
         "heading": "Team and partners",
-        "body": "-"
+        "body": "PoliSpace and BEA, with teams for systems engineering, space medicine, thermal control and electronics."
       },
       {
         "heading": "Resources and collaboration",
-        "body": "-"
+        "body": "The project is sponsored by Asclepios, the analog mission programme in which the system will be tested."
       }
     ],
     "images": [
@@ -264,11 +264,11 @@
       },
       {
         "heading": "The challenge",
-        "body": "-"
+        "body": "Give students with little or no coding experience the Python skills to work with data and artificial intelligence."
       },
       {
         "heading": "Our approach",
-        "body": "-"
+        "body": "Lessons combine coding, data exploration and visualisation with Machine Learning models and neural networks. The course also covers advanced topics such as Federated Learning and the use of AI agents to write, review and test Python code."
       },
       {
         "heading": "Current stage and progress",
@@ -276,19 +276,19 @@
       },
       {
         "heading": "Roadmap",
-        "body": "-"
+        "body": "The course ends with a final project, carried out individually or in a group, on a topic chosen by the students."
       },
       {
         "heading": "Expected outcomes and impact",
-        "body": "-"
+        "body": "Practical Python skills for data analysis and AI, and a complete project built by the students."
       },
       {
         "heading": "Team and partners",
-        "body": "-"
+        "body": "Organised by BEA as a Passion in Action course at the Politecnico di Milano."
       },
       {
         "heading": "Resources and collaboration",
-        "body": "-"
+        "body": "The course uses Python, Jupyter Notebook, PyTorch and AI coding assistants."
       }
     ],
     "images": [
@@ -380,7 +380,7 @@
       },
       {
         "heading": "Roadmap",
-        "body": "The presentation describes testing additional sensors and improving the approach towards an advanced prototype. Current milestones: -"
+        "body": "The presentation describes testing additional sensors and improving the approach towards an advanced prototype. Current milestones: collecting data to build the dataset for silent speech recognition."
       },
       {
         "heading": "Expected outcomes and impact",
@@ -397,8 +397,9 @@
     ],
     "images": [
       {
-        "src": "/Images/INVOX.jpeg",
-        "alt": "InVox project"
+        "src": "https://images.unsplash.com/photo-1749527623807-3809a2c0baa2?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Illustrative image of thick-framed glasses",
+        "credit": "Illustrative image · Unsplash"
       }
     ]
   },
