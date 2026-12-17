@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import projects from "../projects.json";
 import styles from "../projects.module.css";
 import ProjectWheelScroll from "./ProjectWheelScroll";
+import ProjectGallery from "./ProjectGallery";
+import { projectImages } from "../images";
 
 export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })); }
 
@@ -15,7 +17,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <Link href="/projects" className={styles.back}>← ALL PROJECTS</Link>
     <div className={styles.layout}>
       <div className={styles.identity}>
-        <div className={styles.image} role="img" aria-label="Project image unavailable">-</div>
+        <ProjectGallery images={projectImages(project.slug)} name={project.name} />
         <h1>{project.name}</h1>{slug === "meeva" && <a className={styles.externalLink} href="https://polispace.it/elementor-10766/" target="_blank" rel="noopener noreferrer">Visit the MEEVA website <span aria-hidden="true">↗</span></a>}<div className={styles.label}>Contact</div><p>{project.contact}</p>
       </div>
       <div id="project-details-pane" className={styles.details} tabIndex={0} aria-label="Project details">

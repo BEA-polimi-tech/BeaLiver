@@ -37,6 +37,12 @@
         "heading": "Resources and collaboration",
         "body": "The project uses the open-source OpenExo resources. Current funding and support needs: -"
       }
+    ],
+    "images": [
+      {
+        "src": "/Images/projects/leg-aid-exoskeleton/leg-aid-exoskeleton-1.jpg",
+        "alt": "Students working on the Leg Aid Exoskeleton in a Politecnico lab"
+      }
     ]
   },
   {
@@ -76,6 +82,24 @@
       {
         "heading": "Resources and collaboration",
         "body": "Funding, equipment and collaboration needs: -"
+      }
+    ],
+    "images": [
+      {
+        "src": "/Images/projects/bea-band/bea-band-1.jpg",
+        "alt": "The BEA Band team working on the prototype"
+      },
+      {
+        "src": "/Images/projects/bea-band/bea-band-2.jpg",
+        "alt": "Students soldering the BEA Band electronics"
+      },
+      {
+        "src": "/Images/projects/bea-band/bea-band-3.jpg",
+        "alt": "BEA Band components and tools on the workbench"
+      },
+      {
+        "src": "/Images/projects/bea-band/bea-band-4.jpg",
+        "alt": "BEA Band test setup with a laptop and a development board"
       }
     ]
   },
@@ -125,6 +149,13 @@
         "heading": "Resources and collaboration",
         "body": "The course needs access to 3D printing equipment and materials. Confirmed support and budget: -"
       }
+    ],
+    "images": [
+      {
+        "src": "https://images.unsplash.com/photo-1705475025559-ad8efdedc74f?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Illustrative image of an FDM 3D printer",
+        "credit": "Illustrative image · Unsplash"
+      }
     ]
   },
   {
@@ -164,6 +195,13 @@
       {
         "heading": "Resources and collaboration",
         "body": "-"
+      }
+    ],
+    "images": [
+      {
+        "src": "https://images.unsplash.com/photo-1521824233774-822f829b2fcf?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Illustrative image of a bicycle wheel",
+        "credit": "Illustrative image · Unsplash"
       }
     ]
   },
@@ -205,6 +243,13 @@
         "heading": "Resources and collaboration",
         "body": "-"
       }
+    ],
+    "images": [
+      {
+        "src": "https://images.unsplash.com/photo-1447433865958-f402f562b843?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Illustrative image of an astronaut during an extra-vehicular activity",
+        "credit": "Illustrative image · Unsplash"
+      }
     ]
   },
   {
@@ -244,6 +289,24 @@
       {
         "heading": "Resources and collaboration",
         "body": "-"
+      }
+    ],
+    "images": [
+      {
+        "src": "/Images/projects/python-course/python-course-1.jpg",
+        "alt": "A session of the BEA Python course"
+      },
+      {
+        "src": "/Images/projects/python-course/python-course-2.jpg",
+        "alt": "Students at the Python course"
+      },
+      {
+        "src": "/Images/projects/python-course/python-course-3.jpg",
+        "alt": "Python course project presentations"
+      },
+      {
+        "src": "/Images/projects/python-course/python-course-4.jpg",
+        "alt": "A project poster from the Python course"
       }
     ]
   },
@@ -285,6 +348,12 @@
         "heading": "Resources and collaboration",
         "body": "The project notes refer to an EMOTIV device acquired using Politecnico funding. Current support needs: -"
       }
+    ],
+    "images": [
+      {
+        "src": "/Images/bci-course.png",
+        "alt": "BCI Course EEG headset demonstration"
+      }
     ]
   },
   {
@@ -324,6 +393,12 @@
       {
         "heading": "Resources and collaboration",
         "body": "The October 2026 presentation reports €2,000 from a TEF grant and sensors and materials from Politecnico. Current resource needs: -"
+      }
+    ],
+    "images": [
+      {
+        "src": "/Images/INVOX.jpeg",
+        "alt": "InVox project"
       }
     ]
   },
@@ -365,6 +440,12 @@
         "heading": "Resources and collaboration",
         "body": "Potential collaboration includes expertise, mentorship and connections. Confirmed support needs: -"
       }
+    ],
+    "images": [
+      {
+        "src": "/Images/projects/bea-polimi-innovators/bea-polimi-innovators-1.jpg",
+        "alt": "The organising team at the BEA × PoliMi Innovators Clinical Needs Meetup"
+      }
     ]
   },
   {
@@ -376,6 +457,16 @@
       {
         "heading": "Overview",
         "body": "Bringing international cooperation closer, starting here in Milan, through training, projects on real clinical needs, and future theses and internships in Africa."
+      }
+    ],
+    "images": [
+      {
+        "src": "/Images/beafrica.jpeg",
+        "alt": "BEAfrica"
+      },
+      {
+        "src": "/Images/hackathon-cuamm-2026.jpg",
+        "alt": "Students and organisers at the CUAMM hackathon, 14 December 2026"
       }
     ]
   }

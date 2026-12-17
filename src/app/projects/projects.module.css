@@ -57,3 +57,24 @@
   .image { max-height: 22dvh; }
   .identity h1 { margin: 12px 0 8px; font-size: clamp(24px, 5dvh, 40px); }
 }
+
+/* Project photos: a faint cover behind each overview card, a gallery on the project page. */
+.card { position: relative; overflow: hidden; isolation: isolate; }
+.cardMedia { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.cardMedia img { width: 100%; height: 100%; object-fit: cover; opacity: .32; transition: opacity .25s, transform .5s; }
+.cardMedia::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 10, .25), rgba(0, 0, 10, .8)); }
+.card:hover .cardMedia img { opacity: .5; transform: scale(1.04); }
+.gallery { position: relative; overflow: hidden; isolation: isolate; outline-offset: 4px; }
+.gallery:focus-visible { outline: 2px solid white; }
+.galleryBackdrop { position: absolute; inset: -20px; z-index: -1; background-size: cover; background-position: center; filter: blur(22px) brightness(.4); }
+.galleryImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .35s; }
+.galleryImageActive { opacity: 1; }
+.galleryCredit { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, .7); color: #fff; font-size: 10px; padding: 4px 8px; border-radius: 4px; }
+.galleryButton { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 999px; border: 1px solid #ffffff4d; background: rgba(0, 0, 10, .55); color: #fff; font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, border-color .2s; }
+.galleryButton:hover { background: rgba(11, 10, 37, .85); border-color: #fff; }
+.galleryButton:focus-visible, .galleryDot:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.galleryPrev { left: 10px; }
+.galleryNext { right: 10px; }
+.galleryDots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+.galleryDot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #ffffff66; cursor: pointer; transition: background .2s, width .2s; }
+.galleryDotActive { width: 18px; background: #fff; }
