@@ -250,7 +250,11 @@
         "alt": "Illustrative image of an astronaut during an extra-vehicular activity",
         "credit": "Illustrative image · Unsplash"
       }
-    ]
+    ],
+    "website": {
+      "label": "Visit the MEEVA website",
+      "url": "https://polispace.it/elementor-10766/"
+    }
   },
   {
     "slug": "python-course",
@@ -458,6 +462,34 @@
       {
         "heading": "Overview",
         "body": "Bringing international cooperation closer, starting here in Milan, through training, projects on real clinical needs, and future theses and internships in Africa."
+      },
+      {
+        "heading": "The challenge",
+        "body": "There are still no agreements for Biomedical Engineering theses in Africa, so students who want to work on real needs in international cooperation have no clear path to get there."
+      },
+      {
+        "heading": "Our approach",
+        "body": "BEAfrica offers three ways in. Learn, with the Passion in Action course with CUAMM and hackathons on real data. Build, with BEA projects on real clinical needs. Go, with theses and internships in African hospitals and universities. Every project starts from a clinical need identified with the people who work on site."
+      },
+      {
+        "heading": "Current stage and progress",
+        "body": "The Passion in Action “Correre con l'Africa – Cooperazione sanitaria con CUAMM” runs from February to May 2027. The first hackathon with CUAMM took place on 14 December 2026, and the BEA projects on real clinical needs are in preparation."
+      },
+      {
+        "heading": "Roadmap",
+        "body": "Opening the BEA projects on real clinical needs and building agreements for Biomedical Engineering theses in Africa, together with the Politecnico and African universities."
+      },
+      {
+        "heading": "Expected outcomes and impact",
+        "body": "Students who know the context before they leave, engineering projects that answer real clinical needs, and recognised theses and internships in Africa."
+      },
+      {
+        "heading": "Team and partners",
+        "body": "A team of BEA students, working with CUAMM (Doctors with Africa) and with the support of the Politecnico and its professors."
+      },
+      {
+        "heading": "Resources and collaboration",
+        "body": "We are looking for students who want to get involved and for professors and partners who want to support theses in Africa. The interest form is on the BEAfrica website."
       }
     ],
     "images": [
@@ -469,6 +501,10 @@
         "src": "/Images/hackathon-cuamm-2026.jpg",
         "alt": "Students and organisers at the CUAMM hackathon, 14 December 2026"
       }
-    ]
+    ],
+    "website": {
+      "label": "Visit the BEAfrica website",
+      "url": "/beafrica"
+    }
   }
 ]
