@@ -3,6 +3,7 @@
 import { FC, useState } from "react";
 import { asText, Content } from "@prismicio/client";
 import projects from "@/app/projects/projects.json";
+import { projectImages } from "@/app/projects/images";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 import Image from "next/image";
@@ -50,6 +51,10 @@ const HpOurProjects: FC<HpOurProjectsProps> = ({ slice }) => {
   ) : slug === "beafrica" ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src="/Images/beafrica.jpeg" alt="BEAfrica" className="w-full h-full object-cover" />
+  ) : projectImages(slug)[0] && !projectImages(slug)[0].credit ? (
+    // Real project photo from projects.json, used instead of the temporary illustration.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={projectImages(slug)[0].src} alt={projectImages(slug)[0].alt} className="w-full h-full object-cover" />
   ) : (
     <div className="relative w-full h-full">
       {/* Temporary third-party illustration. */}
