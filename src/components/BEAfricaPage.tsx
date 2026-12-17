@@ -16,7 +16,7 @@
  * so this component renders only the page content. Pass withBackground to draw
  * the dotted background inside the component too.
  *
- * Everything that changes over time (form link, hackathon, external links) is in CONFIG.
+ * Everything that changes over time (form link, Passion in Action enrolment, external links) is in CONFIG.
  * All the text, in English and Italian, is in COPY.
  */
 
@@ -27,10 +27,10 @@ import styles from '@/app/projects/projects.module.css';
 const CONFIG = {
   /** Link of the Notion interest form. Leave empty until the form is published. */
   interestForm: 'https://beaproposals.notion.site/42e6b9919375808da0effa12a1a26a8a',
-  /** The hackathon block disappears by itself after this date. */
-  hackathon: {
-    date: '2026-12-14',
-    register: 'https://forms.gle/HRNZpHugnn4GfrXs7',
+  /** Passion in Action course. After the enrolment deadline the card switches to "Enrolment closed" by itself. */
+  passionInAction: {
+    page: 'https://www.polimi.it/formazione/passion-in-action/dettaglio/correre-con-l39africa-cooperazione-sanitaria-con-cuamm',
+    enrolUntil: '2027-01-27T12:00:00+01:00',
   },
   links: {
     correreConLAfrica: 'https://mediciconlafrica.org/correre-con-lafrica/',
@@ -41,7 +41,6 @@ const CONFIG = {
 };
 
 type Lang = 'en' | 'it';
-type View = 'story' | 'project' | 'how';
 
 const EN = {
   nav: { story: 'Our story', project: 'The project', how: 'How we work', interested: "I'm interested" },
@@ -64,7 +63,7 @@ const EN = {
     title: 'It started with a ventilator',
     saferTitle: 'Safer',
     saferBody:
-      "A project to bring safe respiratory support where oxygen and power are scarce, with a device that takes its oxygen from the air around it. It is led by Prof. Raffaele Dellacà at the Politecnico di Milano, with CUAMM as a partner, and several MSc students have worked on it in their theses. Prototypes have already been tested by doctors and nurses in hospitals in Uganda.",
+      "A project to bring safe respiratory support where oxygen and power are scarce, with a device that takes its oxygen from the air around it. It is led by Prof. Raffaele Dellacà at the Politecnico di Milano, with CUAMM as a partner, and several MSc students have worked on it in their theses. The next step is testing it with doctors and nurses in hospitals in Uganda.",
     saferLink: 'Read more about Safer →',
     crossingTitle: 'Across the Mediterranean',
     crossingBody:
@@ -72,7 +71,7 @@ const EN = {
     crossingLink: 'Read the full story →',
     whyTitle: 'Why BEAfrica',
     whyBody:
-      'We saw how far an engineering thesis can go when it meets a real need, and how many people want to be part of it. So we asked ourselves why not build a structure that lets more students do the same, every year. That is BEAfrica.',
+      'We saw how far an engineering thesis can go when it meets a real need, and how many people want to be part of it. Yet there are still no agreements for Biomedical Engineering theses in Africa. BEAfrica is building them, with the support of the Politecnico and its professors, so that more students can take the same path.',
   },
   path: {
     title: 'One project, three ways in',
@@ -80,21 +79,32 @@ const EN = {
       'Where we want to get is students leaving for a thesis or internship in Africa. Getting there takes knowledge, skills and people who care about international cooperation, so we are building those too, starting now. You can join at any point.',
   },
   learn: {
-    status: 'Coming soon',
+    status: 'Enrolment open',
+    statusClosed: 'Enrolment closed',
     title: 'Passion in Action with CUAMM',
     p1a: 'Doctors with Africa CUAMM has worked for health in Africa since 1950 and is active today in nine countries. ',
     p1link: "Correre con l'Africa",
     p1b: ' is its volunteering programme in international cooperation, open to everyone. It combines training on cooperation, led by people who work in the field, with hackathons and the organisation of a charity run.',
-    p2: 'We are bringing it to the Politecnico as a Passion in Action course. Updates soon.',
+    p2: "It is now a Passion in Action course at the Politecnico, “Correre con l'Africa – Cooperazione sanitaria con CUAMM”. 1 CFU, from February to May 2027, in Italian, with an initial training and a hackathon on real CUAMM data.",
+    join: {
+      title: 'Two sign-ups, you need both',
+      step1: 'Polimi, for the credit',
+      step1Cta: 'Enrol on Polimi →',
+      step2: "CUAMM, to join Correre con l'Africa and get its updates",
+      step2Cta: 'Sign up with CUAMM →',
+      note: 'Polimi enrolment is open until 27 January 2027 at 12:00, for 30 students in order of arrival.',
+      closedTitle: 'Enrolment for this edition is closed',
+      closedCta1: 'Course page on Polimi →',
+      closedCta2: "Correre con l'Africa →",
+    },
     cta: 'Keep me posted →',
   },
   hackathon: {
     day: '14',
     month: 'Dec',
-    title: 'CUAMM hackathon',
-    body: "A day of teamwork on real needs from CUAMM's work in Africa, open to students of medicine, MedTech and engineering. Teams work in English.",
-    meta: ['Monday 14 December', 'Humanitas University, Pieve Emanuele', '9:00–17:00', '50 places'],
-    cta: 'Register →',
+    title: 'Hackathon on frugal innovation in research, with CUAMM',
+    status: 'Past event',
+    body: 'Monday 14 December 2026 · Humanitas University, Pieve Emanuele · with real CUAMM data, for medicine, MedTech and engineering students. The next hackathon is part of the Passion in Action.',
   },
   build: {
     status: 'In preparation',
@@ -106,8 +116,8 @@ const EN = {
   go: {
     status: 'Our goal',
     title: 'Theses and internships in Africa',
-    p1: 'Part of your thesis or internship in an African hospital or university, inside a project that started before you and goes on after you.',
-    p2: 'We are working on it with the Politecnico and with organisations already active on site.',
+    p1: 'Part of your thesis or internship, spent in an African hospital or university.',
+    p2: 'We are working on it with the Politecnico, through agreements with African universities.',
     cta: "Tell us you'd like to go →",
   },
   banners: {
@@ -124,9 +134,9 @@ const EN = {
     label: 'Principle',
     principles: [
       { title: 'Engineering work, not volunteering', body: 'Students go to work on a real engineering project, as part of their thesis or internship. They are followed by a supervisor at the Politecnico and one on site.' },
-      { title: 'Prepared before leaving', body: 'Whoever leaves is first trained in international cooperation and in the context they will work in, the same way doctors are prepared before a mission.' },
+      { title: 'Knowing the context first', body: 'Before leaving, we help students get to know the context they will work in, starting from the Passion in Action with CUAMM and from those who have already done a thesis in the field.' },
       { title: 'Starting from a real need', body: 'Every project starts from a clinical need identified together with the people who work on site. The technology follows the need, never the other way round.' },
-      { title: 'Built to last', body: "A few students leave every year on the same project, so the work goes on when a thesis ends and doesn't depend on a single round of funding." },
+      { title: 'A recognised thesis', body: 'The time abroad is part of a Politecnico thesis and follows its usual rules, so it counts like any other thesis.' },
     ],
     bannerTitle: 'Sounds like your kind of project?',
     bannerBody: "Leave your interest, we'll keep you posted.",
@@ -157,7 +167,7 @@ const IT: Copy = {
     title: 'Tutto è iniziato da un ventilatore',
     saferTitle: 'Safer',
     saferBody:
-      "Un progetto per portare un supporto respiratorio sicuro dove ossigeno ed elettricità scarseggiano, con un dispositivo che ricava l'ossigeno dall'aria. Lo guida il prof. Raffaele Dellacà al Politecnico di Milano, con il CUAMM come partner, e diversi studenti ci hanno lavorato nella loro tesi magistrale. I prototipi sono già stati provati da medici e infermieri in ospedali in Uganda.",
+      "Un progetto per portare un supporto respiratorio sicuro dove ossigeno ed elettricità scarseggiano, con un dispositivo che ricava l'ossigeno dall'aria. Lo guida il prof. Raffaele Dellacà al Politecnico di Milano, con il CUAMM come partner, e diversi studenti ci hanno lavorato nella loro tesi magistrale. Il prossimo passo è provarlo con medici e infermieri in ospedali in Uganda.",
     saferLink: 'Scopri di più su Safer →',
     crossingTitle: 'Attraverso il Mediterraneo',
     crossingBody:
@@ -165,7 +175,7 @@ const IT: Copy = {
     crossingLink: 'Leggi la storia completa →',
     whyTitle: 'Perché BEAfrica',
     whyBody:
-      'Abbiamo visto fin dove può arrivare una tesi di ingegneria quando incontra un bisogno reale, e quante persone vogliono farne parte. Così ci siamo chiesti perché non costruire una struttura che permetta a più studenti di fare lo stesso, ogni anno. Questo è BEAfrica.',
+      'Abbiamo visto fin dove può arrivare una tesi di ingegneria quando incontra un bisogno reale, e quante persone vogliono farne parte. Per le tesi di Ingegneria Biomedica in Africa però non ci sono ancora accordi. BEAfrica li sta costruendo, con il supporto del Politecnico e dei suoi docenti, perché più studenti possano fare lo stesso percorso.',
   },
   path: {
     title: 'Un progetto, tre modi per entrare',
@@ -173,21 +183,32 @@ const IT: Copy = {
       'Il nostro obiettivo è che gli studenti partano per una tesi o un tirocinio in Africa. Per arrivarci servono conoscenze, competenze e persone che hanno a cuore la cooperazione internazionale, quindi costruiamo anche queste, a partire da ora. Puoi unirti in qualsiasi momento.',
   },
   learn: {
-    status: 'In arrivo',
+    status: 'Iscrizioni aperte',
+    statusClosed: 'Iscrizioni chiuse',
     title: 'Passion in Action con il CUAMM',
     p1a: "Medici con l'Africa CUAMM lavora per la salute in Africa dal 1950 ed è presente oggi in nove paesi. ",
     p1link: "Correre con l'Africa",
     p1b: " è il suo programma di volontariato sulla cooperazione internazionale, aperto a tutti. Unisce la formazione sulla cooperazione, tenuta da persone che lavorano sul campo, agli hackathon e all'organizzazione di una corsa solidale.",
-    p2: 'Lo stiamo portando al Politecnico come corso Passion in Action. Aggiornamenti a breve.',
+    p2: "Ora è un corso Passion in Action del Politecnico, «Correre con l'Africa – Cooperazione sanitaria con CUAMM». 1 CFU, da febbraio a maggio 2027, in italiano, con una formazione iniziale e un hackathon sui dati reali del CUAMM.",
+    join: {
+      title: 'Due iscrizioni, servono entrambe',
+      step1: 'Poli, per il credito',
+      step1Cta: 'Iscriviti sul Poli →',
+      step2: "CUAMM, per entrare in Correre con l'Africa e ricevere le sue comunicazioni",
+      step2Cta: 'Iscriviti al CUAMM →',
+      note: 'Le iscrizioni sul Poli sono aperte fino alle 12:00 del 27 gennaio 2027, per 30 studenti in ordine di arrivo.',
+      closedTitle: 'Iscrizioni chiuse per questa edizione',
+      closedCta1: 'Pagina del corso sul Poli →',
+      closedCta2: "Correre con l'Africa →",
+    },
     cta: 'Restiamo in contatto →',
   },
   hackathon: {
     day: '14',
     month: 'dic',
-    title: 'Hackathon CUAMM',
-    body: "Una giornata di lavoro in team su bisogni reali dai progetti del CUAMM in Africa, aperta a studenti di medicina, MedTec e ingegneria. Si lavora in inglese.",
-    meta: ['Lunedì 14 dicembre', 'Humanitas University, Pieve Emanuele', '9:00–17:00', '50 posti'],
-    cta: 'Iscriviti →',
+    title: "Hackathon sull'innovazione frugale nella ricerca, con il CUAMM",
+    status: 'Evento passato',
+    body: 'Lunedì 14 dicembre 2026 · Humanitas University, Pieve Emanuele · con dati reali del CUAMM, per studenti di medicina, MedTech e ingegneria. Il prossimo hackathon è dentro il Passion in Action.',
   },
   build: {
     status: 'In preparazione',
@@ -199,8 +220,8 @@ const IT: Copy = {
   go: {
     status: 'Il nostro obiettivo',
     title: 'Tesi e tirocini in Africa',
-    p1: "Una parte della tua tesi o del tuo tirocinio in un ospedale o in un'università africana, dentro un progetto iniziato prima di te e che continuerà dopo di te.",
-    p2: 'Ci stiamo lavorando con il Politecnico e con organizzazioni già attive sul posto.',
+    p1: "Una parte della tua tesi o del tuo tirocinio, in un ospedale o in un'università africana.",
+    p2: 'Ci stiamo lavorando con il Politecnico, attraverso accordi con università africane.',
     cta: 'Dicci che vorresti partire →',
   },
   banners: {
@@ -217,9 +238,9 @@ const IT: Copy = {
     label: 'Principio',
     principles: [
       { title: 'Lavoro di ingegneria, non volontariato', body: 'Chi parte lavora a un vero progetto di ingegneria, come parte della tesi o del tirocinio, seguito da un relatore al Politecnico e da un referente sul posto.' },
-      { title: 'Preparati prima di partire', body: 'Chi parte viene prima formato sulla cooperazione internazionale e sul contesto in cui lavorerà, come succede ai medici prima di una missione.' },
+      { title: 'Conoscere prima il contesto', body: 'Prima di partire aiutiamo gli studenti a conoscere il contesto in cui lavoreranno, a partire dal Passion in Action con il CUAMM e da chi ha già fatto una tesi sul campo.' },
       { title: 'Si parte da un bisogno reale', body: 'Ogni progetto nasce da un bisogno clinico individuato insieme a chi lavora sul posto. È la tecnologia a seguire il bisogno, mai il contrario.' },
-      { title: 'Fatto per durare', body: 'Ogni anno alcuni studenti partono sullo stesso progetto, così il lavoro continua quando una tesi finisce e non dipende da un singolo finanziamento.' },
+      { title: 'Una tesi riconosciuta', body: 'Il periodo all\'estero fa parte di una tesi del Politecnico e ne segue le regole abituali, quindi vale come qualsiasi altra tesi.' },
     ],
     bannerTitle: 'Ti sembra un progetto per te?',
     bannerBody: 'Lascia il tuo interesse, ti teniamo al corrente.',
@@ -277,18 +298,13 @@ function Status({ children }: { children: ReactNode }) {
 
 export default function BEAfricaPage({ withBackground = false }: { withBackground?: boolean }) {
   const lang: Lang = 'en';
-  const [view, setView] = useState<View>('story');
-  const [hackOver, setHackOver] = useState(false);
+  const [piaClosed, setPiaClosed] = useState(false);
   const t = COPY[lang];
 
   useEffect(() => {
-    setHackOver(new Date() > new Date(`${CONFIG.hackathon.date}T23:59:59`));
+    setPiaClosed(new Date() > new Date(CONFIG.passionInAction.enrolUntil));
   }, []);
 
-  const openStep = (id: string) => {
-    setView('project');
-    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
-  };
 
   const gradientTitle: CSSProperties = { backgroundImage: 'linear-gradient(101.92deg, var(--ink) 8%, var(--grad-end) 100%)' };
 
@@ -302,7 +318,15 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
         />
       )}
 
-          <div className="pt-7"><Link href={CONFIG.links.beaProjects} className={styles.back}>← ALL PROJECTS</Link></div>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 pt-7">
+            <Link href={CONFIG.links.beaProjects} className={styles.back}>← ALL PROJECTS</Link>
+            <nav aria-label="BEAfrica" className="flex flex-wrap items-center gap-x-[26px] gap-y-1">
+              <a className={`${display} py-2.5 text-sm text-(--soft) no-underline hover:text-(--ink) max-sm:hidden`} href="#story">{t.nav.story}</a>
+              <a className={`${display} py-2.5 text-sm text-(--soft) no-underline hover:text-(--ink) max-sm:hidden`} href="#path">{t.nav.project}</a>
+              <a className={`${display} py-2.5 text-sm text-(--soft) no-underline hover:text-(--ink) max-sm:hidden`} href="#how-we-work">{t.nav.how}</a>
+              <a className={`${btn} min-h-10 text-xs uppercase tracking-[1.2px]`} href="#interest">{t.nav.interested}</a>
+            </nav>
+          </div>
           <section id="top" className="pt-[clamp(12px,2vw,24px)] pb-[clamp(40px,6vw,72px)] text-center">
             <h1 className={`${display} bg-clip-text text-[clamp(30px,6.25vw,60px)] leading-[1.1] text-transparent`} style={gradientTitle}>BEAfrica</h1>
             <p className={`${display} mx-auto mt-[18px] max-w-[760px] text-[clamp(17px,2vw,22px)] leading-[1.35]`}>{t.hero.sub}</p>
@@ -325,7 +349,7 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
                 { href: '#build', n: '02', k: t.steps.build, s: t.steps.buildSub },
                 { href: '#go', n: '03', k: t.steps.go, s: t.steps.goSub },
               ].map((s) => (
-                <a key={s.href} href={s.href} onClick={(event) => { event.preventDefault(); openStep(s.href.slice(1)); }} className={`${card} flex min-h-[76px] flex-col justify-center gap-2.5 px-[18px] py-3 text-(--ink) no-underline transition-colors hover:border-(--line2) max-md:min-h-0 max-md:gap-2.5`}>
+                <a key={s.href} href={s.href} className={`${card} flex min-h-[76px] flex-col justify-center gap-2.5 px-[18px] py-3 text-(--ink) no-underline transition-colors hover:border-(--line2) max-md:min-h-0 max-md:gap-2.5`}>
                   <span className={label}>{s.n} / {s.k}</span>
                   <b className="text-base font-medium">{s.s}</b>
                 </a>
@@ -333,16 +357,6 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
             </nav>
           </section>
 
-          <nav aria-label="BEAfrica sections" className="mx-auto grid w-fit max-w-full grid-cols-3 gap-1 rounded-lg border border-(--line2) bg-(--card) p-1">
-            {([{ id: 'story', title: t.nav.story }, { id: 'project', title: t.nav.project }, { id: 'how', title: t.nav.how }] as const).map((tab) => (
-              <button key={tab.id} type="button" aria-pressed={view === tab.id} onClick={() => setView(tab.id)}
-                className={`${display} min-h-9 cursor-pointer rounded-md px-3 py-1.5 text-[10px] transition-colors sm:px-5 sm:text-xs ${view === tab.id ? 'bg-white text-[#010017]' : 'text-(--soft) hover:bg-(--glass) hover:text-white'}`}>
-                {tab.title}
-              </button>
-            ))}
-          </nav>
-
-          {view === 'story' && (
           <section id="story" className="grid scroll-mt-24 items-start gap-x-16 gap-y-7 py-[clamp(32px,5vw,64px)] lg:grid-cols-[1fr_1.35fr]">
             <div className="lg:sticky lg:top-28">
               <h2 className={`${display} text-[clamp(28px,3.6vw,44px)] leading-[1.15]`}>{t.story.title}</h2>
@@ -364,9 +378,6 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
             </div>
           </section>
 
-          )}
-          {view === 'project' && (
-          <div>
           <section id="path" className="scroll-mt-24 pt-[clamp(32px,5vw,64px)] pb-[clamp(40px,6vw,72px)]">
             <h2 className={`${display} text-[clamp(28px,3.6vw,44px)] leading-[1.15]`}>{t.path.title}</h2>
             <p className="mt-4 max-w-[720px] text-[17px] text-(--muted)">{t.path.intro}</p>
@@ -374,28 +385,52 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
             <div className="mt-9 grid gap-3.5 md:grid-cols-3">
               <article id="learn" className={`${card} flex scroll-mt-24 flex-col gap-3.5 p-[22px]`}>
                 <span className={label}>01 / {t.steps.learn}</span>
-                <Status>{t.learn.status}</Status>
+                <Status>{piaClosed ? t.learn.statusClosed : t.learn.status}</Status>
                 <h3 className={`${display} text-[21px] leading-[1.2]`}>{t.learn.title}</h3>
+                <p className="text-(--muted)">{t.learn.p2}</p>
+                <div className="flex flex-col gap-3.5 rounded-[10px] border border-(--violet) p-4" style={{ backgroundImage: 'linear-gradient(180deg, var(--goal), transparent)' }}>
+                  <p className="text-base font-semibold">{piaClosed ? t.learn.join.closedTitle : t.learn.join.title}</p>
+                  {piaClosed ? (
+                    <div className="flex flex-wrap gap-2.5">
+                      <a className={btn} href={CONFIG.passionInAction.page} target="_blank" rel="noopener noreferrer">{t.learn.join.closedCta1}</a>
+                      <a className={btn} href={CONFIG.links.correreConLAfrica} target="_blank" rel="noopener noreferrer">{t.learn.join.closedCta2}</a>
+                    </div>
+                  ) : (
+                    <>
+                      <ol className="flex flex-col gap-3.5">
+                        {[
+                          { n: '1', text: t.learn.join.step1, cta: t.learn.join.step1Cta, href: CONFIG.passionInAction.page },
+                          { n: '2', text: t.learn.join.step2, cta: t.learn.join.step2Cta, href: CONFIG.links.correreConLAfrica },
+                        ].map((s) => (
+                          <li key={s.n} className="flex flex-col gap-2">
+                            <span className="flex items-start gap-2.5 text-[15px] text-(--ink)">
+                              <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-(--ink) text-[13px] font-semibold">{s.n}</span>
+                              {s.text}
+                            </span>
+                            <a className={`${btnSolid} self-start`} href={s.href} target="_blank" rel="noopener noreferrer">{s.cta}</a>
+                          </li>
+                        ))}
+                      </ol>
+                      <p className="text-[13px] text-(--muted)">{t.learn.join.note}</p>
+                    </>
+                  )}
+                </div>
                 <p className="text-(--muted)">
                   {t.learn.p1a}
                   <a className="text-(--ink)" href={CONFIG.links.correreConLAfrica} target="_blank" rel="noopener noreferrer"><i>{t.learn.p1link}</i></a>
                   {t.learn.p1b}
                 </p>
-                <p className="text-(--muted)">{t.learn.p2}</p>
-                {!hackOver && (
-                  <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3.5 rounded-[10px] border border-(--line) bg-(--glass) p-3.5">
-                    <div className="w-[60px] rounded-lg border border-(--line2) py-1.5 text-center leading-[1.1]">
-                      <b className="block font-sans text-[26px] font-light">{t.hackathon.day}</b>
-                      <small className="text-[11px] uppercase tracking-[0.1em] text-(--muted)">{t.hackathon.month}</small>
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <h4 className="text-[15px] font-semibold">{t.hackathon.title}</h4>
-                      <p className="text-sm text-(--muted)">{t.hackathon.body}</p>
-                      <p className="text-[13px] text-(--soft)">{t.hackathon.meta.join(' · ')}</p>
-                      <a className={`${btn} mt-1 min-h-10 self-start text-sm`} href={CONFIG.hackathon.register} target="_blank" rel="noopener noreferrer">{t.hackathon.cta}</a>
-                    </div>
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3.5 rounded-[10px] border border-(--line) bg-(--glass) p-3.5">
+                  <div className="w-[60px] rounded-lg border border-(--line2) py-1.5 text-center leading-[1.1] opacity-70">
+                    <b className="block font-sans text-[26px] font-light">{t.hackathon.day}</b>
+                    <small className="text-[11px] uppercase tracking-[0.1em] text-(--muted)">{t.hackathon.month}</small>
                   </div>
-                )}
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-[11px] uppercase tracking-[0.1em] text-(--muted)">{t.hackathon.status}</span>
+                    <h4 className="text-[15px] font-semibold">{t.hackathon.title}</h4>
+                    <p className="text-sm text-(--muted)">{t.hackathon.body}</p>
+                  </div>
+                </div>
                 <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2.5">
                   <InterestButton msg={t.formMsg}>{t.learn.cta}</InterestButton>
                 </div>
@@ -433,19 +468,9 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
               </div>
               <InterestButton msg={t.formMsg}>{t.invite.cta}</InterestButton>
             </div>
-            <div className={banner}>
-              <div>
-                <h2 className="text-lg font-semibold">{t.banners.howTitle}</h2>
-                <p className="text-[15px] text-(--muted)">{t.banners.howBody}</p>
-              </div>
-              <button type="button" className={`${btn} cursor-pointer`} onClick={() => setView('how')}>{t.banners.howCta}</button>
-            </div>
           </section>
-        </div>
-      )}
-      {view === 'how' && (
-        <div>
-          <section className="grid items-start gap-x-16 gap-y-4 pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,5vw,56px)] lg:grid-cols-[1fr_1.35fr]">
+
+          <section id="how-we-work" className="grid scroll-mt-24 items-start gap-x-16 gap-y-4 pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,5vw,56px)] lg:grid-cols-[1fr_1.35fr]">
             <h2 className={`${display} text-[clamp(28px,3.6vw,44px)] leading-[1.15] text-left`}>{t.how.title}</h2>
             <p className="max-w-[720px] text-[17px] text-(--muted)">{t.how.lead}</p>
           </section>
@@ -467,8 +492,6 @@ export default function BEAfricaPage({ withBackground = false }: { withBackgroun
               <InterestButton solid msg={t.formMsg}>{t.invite.cta}</InterestButton>
             </div>
           </section>
-        </div>
-      )}
     </div>
   );
 }
